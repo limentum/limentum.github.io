@@ -345,6 +345,16 @@ a.reversefootnote:hover {
     background-color: var(--surface-color);
 }
 
+.center > p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.center > p + p {
+    margin-top: 0.5rem;
+}
+
 #social {
     border: 1px solid var(--border-color);
     border-radius: 8px;

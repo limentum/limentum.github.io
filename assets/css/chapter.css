@@ -66,6 +66,13 @@ article.post figure p:nth-child(even) {
 
 article.post .center > p {
     text-indent: 0;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+article.post .center > p + p {
+    margin-top: 0.5rem;
 }
 
 nav#chapterNav {
