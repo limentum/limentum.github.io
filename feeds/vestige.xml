@@ -6,18 +6,21 @@ layout: null
 <feed xmlns="http://www.w3.org/2005/Atom">
     <title>Limentum - Vestige</title>
     <subtitle>a reflection of a reflection of a reflec</subtitle>
-    <link href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}" rel="self" />
+    <link href="{{ '/feeds/vestige.xml' | absolute_url }}" rel="self" />
     <link href="{{ site.url }}" />
-    <updated>{{ site.time | date_to_rfc3339 }}</updated>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
     <id>{{ site.url }}</id>
+    <author>
+        <name>{{ site.author | default: "Owen Farmer" | xml_escape }}</name>
+    </author>
     {%- assign sorted_posts = site.vestige | sort: 'chapter' -%}
     {%- for post in sorted_posts -%}
     {%- unless post.is_index == true -%}
     <entry>
-        <title>{{ post.title }}</title>
-        <link href="{{ post.url | prepend: site.baseurl | prepend: site.url }}" />
-        <updated>{{ post.last_updated | date_to_rfc3339 }}</updated>
-        <id>{{ post.url | prepend: site.baseurl | prepend: site.url }}</id>
+        <title>{{ post.title | xml_escape }}</title>
+        <link href="{{ post.url | absolute_url }}" />
+        <updated>{{ post.last_updated | default: post.date | default: site.time | date_to_xmlschema }}</updated>
+        <id>{{ post.url | absolute_url }}</id>
         <content type="html">{{ post.content | xml_escape }}</content>
     </entry>
     {%- endunless -%}
