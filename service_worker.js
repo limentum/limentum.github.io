@@ -1,31 +1,30 @@
+---
+layout: null
+---
 // Define the name of the current cache
 var APP_PREFIX = 'LmntnPrjcts_';
-var VERSION = 'v_06';
+var VERSION = '{{ site.time | date: "%Y%m%d%H%M%S" }}';
+var ASSET_V = '{{ site.time | date: "%s" }}';
 var SITE_CACHE = APP_PREFIX + VERSION;
+{%- assign vestige_chapters = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" %}
 var URLS = [
-  '/index.html',
-  '/assets/css/style.min.css',
-  '/assets/css/chapter.min.css',
-  '/vestige/index.html',
-  '/assets/images/logo.webp',
-  '/assets/images/logo512.png',
-  '/assets/images/favicon.ico',
-  '/assets/js/async.js',
-  '/assets/js/script.js'
+  '/',
+  '/vestige/',
+  '/assets/css/style.css?v=' + ASSET_V,
+  '/assets/css/chapter.css?v=' + ASSET_V,
+  '/assets/js/script.js?v=' + ASSET_V,
+  '/assets/images/logo128.png',
+  '/assets/images/favicon.ico'{% for post in vestige_chapters %},
+  '{{ post.url }}'{% endfor %}
 ];
 
 // The install event
 self.addEventListener('install', function(event) {
   self.skipWaiting();
   event.waitUntil(
-    fetch('/vestige.json')
-      .then(response => response.json())
-      .then(data => {
-        var allUrls = URLS.concat(data);
-        return caches.open(SITE_CACHE).then(function(cache) {
-          return cache.addAll(allUrls);
-        });
-      })
+    caches.open(SITE_CACHE).then(function(cache) {
+      return cache.addAll(URLS);
+    })
   );
 });
 
@@ -63,7 +62,11 @@ self.addEventListener('fetch', function(event) {
           }
           return networkResponse;
         });
-        return cachedResponse || fetchPromise;
+        if (cachedResponse) {
+          fetchPromise.catch(function() {});
+          return cachedResponse;
+        }
+        return fetchPromise;
       });
     })
   );
