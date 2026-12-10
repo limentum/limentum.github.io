@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{%- assign feed_link = page.link | default: '/' -%}
+{%- assign sort_key = page.sort_by | default: 'chapter' -%}
+{%- assign raw_items = site[page.feed_collection] | where_exp: 'item', 'item.is_index != true' -%}
+{%- assign sorted_items = raw_items | sort: sort_key -%}
+{%- if page.sort_reverse -%}
+{%- assign sorted_items = sorted_items | reverse -%}
+{%- endif -%}
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>{{ page.title | default: site.title | xml_escape }}</title>
+	{%- if page.subtitle %}
+	<subtitle>{{ page.subtitle | xml_escape }}</subtitle>
+	{%- endif %}
+	<link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+	<link href="{{ feed_link | absolute_url }}" rel="alternate" type="text/html" />
+	<updated>{{ site.time | date_to_xmlschema }}</updated>
+	<id>{{ page.url | absolute_url }}</id>
+	<author>
+		<name>{{ page.author | default: site.author | default: 'Owen Farmer' | xml_escape }}</name>
+	</author>
+	{%- for post in sorted_items %}
+	<entry>
+		<title>{{ post.title | xml_escape }}</title>
+		<link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" />
+		{%- if post.date %}
+		<published>{{ post.date | date_to_xmlschema }}</published>
+		{%- endif %}
+		<updated>{{ post.last_modified_at | default: post.date | default: site.time | date_to_xmlschema }}</updated>
+		<id>{{ post.url | absolute_url }}</id>
+		<content type="html">{{ post.content | xml_escape }}</content>
+	</entry>
+	{%- endfor %}
+</feed>

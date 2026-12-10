@@ -1,28 +1,7 @@
 ---
-layout: null
+layout: atom_feed
+feed_collection: vestige
+title: Limentum - Vestige
+subtitle: a reflection of a reflection of a reflec
+link: /vestige/
 ---
-<?xml version="1.0" encoding="UTF-8"?>
-<!--Atom Feed-->
-<feed xmlns="http://www.w3.org/2005/Atom">
-    <title>Limentum - Vestige</title>
-    <subtitle>a reflection of a reflection of a reflec</subtitle>
-    <link href="{{ '/feeds/vestige.xml' | absolute_url }}" rel="self" />
-    <link href="{{ site.url }}" />
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <id>{{ site.url }}</id>
-    <author>
-        <name>{{ site.author | default: "Owen Farmer" | xml_escape }}</name>
-    </author>
-    {%- assign sorted_posts = site.vestige | sort: 'chapter' -%}
-    {%- for post in sorted_posts -%}
-    {%- unless post.is_index == true -%}
-    <entry>
-        <title>{{ post.title | xml_escape }}</title>
-        <link href="{{ post.url | absolute_url }}" />
-        <updated>{{ post.last_modified_at | default: post.date | default: site.time | date_to_xmlschema }}</updated>
-        <id>{{ post.url | absolute_url }}</id>
-        <content type="html">{{ post.content | xml_escape }}</content>
-    </entry>
-    {%- endunless -%}
-    {%- endfor -%}
-</feed>
