@@ -1,8 +1,9 @@
 ---
 layout: null
 ---
+{%- assign vestige_chapters = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" -%}
 [
-  {% for post in site.vestige %}
-    "{{ post.url }}"{% unless forloop.last %},{% endunless %}
-  {% endfor %}
+  {%- for post in vestige_chapters %}
+  "{{ post.url }}"{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
 ]
