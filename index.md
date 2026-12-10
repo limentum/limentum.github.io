@@ -13,8 +13,8 @@ Check out my latest single on Bandcamp![^1] From the full album "Vestige" coming
 
 [^1]: also available on your favourite streaming platform.
 
-<aside>
-    <iframe id="bandcampPlayer" title="Audio Player for 'Nice While it Lasted by Limentum' from Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/album=27578427/size=large/bgcol=333333/linkcol=4ec5ec/artwork=small/transparent=true/">
+<aside class="bandcamp-wrap">
+    <iframe id="bandcampPlayer" title="Bandcamp audio player for Vestige by Limentum" src="https://bandcamp.com/EmbeddedPlayer/album=27578427/size=large/bgcol=333333/linkcol=4ec5ec/artwork=small/transparent=true/">
         <a href="https://limentum.bandcamp.com/album/vestige">Vestige by Limentum</a>
     </iframe>
 </aside>

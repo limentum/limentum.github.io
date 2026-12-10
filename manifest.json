@@ -9,7 +9,7 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "assets/images/logo_512.png",
+      "src": "assets/images/logo512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

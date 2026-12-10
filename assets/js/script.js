@@ -1,73 +1,94 @@
 if ('serviceWorker' in navigator) {
 	window.addEventListener('load', async function() {
-	  try {
-		const registration = await navigator.serviceWorker.register('/service_worker.js');
-		console.log('ServiceWorker registration successful with scope: ', registration.scope);
-	  } catch (err) {
-		console.log('ServiceWorker registration failed: ', err);
-	  }
+		try {
+			const registration = await navigator.serviceWorker.register('/service_worker.js');
+			console.log('ServiceWorker registration successful with scope: ', registration.scope);
+		} catch (err) {
+			console.log('ServiceWorker registration failed: ', err);
+		}
 	});
 }
 
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
+	const root = document.documentElement;
 	const logo = document.getElementById('logo');
 	const menuToggle = document.getElementById('menu-toggle');
 	const hamburgerMenu = document.querySelector('.hamburger-menu');
-  
-	logo.addEventListener('contextmenu', function(e) { // Disable right-click on logo
-	  e.preventDefault(); // Prevent the default context menu
-	});
-	logo.addEventListener('dragstart', function(e) { // Disable dragging of the logo
-	  e.preventDefault(); // Prevent the default drag action
-	});
-  
-	// Function to check window width and update aria-hidden attribute
-	function checkWindowWidth() {
-	  if (window.innerWidth > 768) {
-		hamburgerMenu.setAttribute('aria-hidden', 'true');
-	  } else {
-		hamburgerMenu.setAttribute('aria-hidden', 'false');
-	  }
+	const headerNav = document.getElementById('headerNav');
+	const themeToggle = document.getElementById('themeToggle');
+
+	if (logo) {
+		logo.addEventListener('contextmenu', function(e) {
+			e.preventDefault();
+		});
+		logo.addEventListener('dragstart', function(e) {
+			e.preventDefault();
+		});
 	}
-  
-	// Run checkWindowWidth function when the page loads
-	checkWindowWidth();
-  
-	// Update aria-hidden attribute when the window is resized
-	window.addEventListener('resize', checkWindowWidth);
-  
-	// Update aria-hidden attribute when the menu is toggled
-	menuToggle.addEventListener('change', function() {
-	  if (this.checked) {
-		hamburgerMenu.setAttribute('aria-expanded', 'true');
-	  } else {
-		hamburgerMenu.setAttribute('aria-expanded', 'false');
-	  }
-	});
-	
-	// Listen for the toggle theme button
-	document.getElementById('themeToggle').addEventListener('click', function(event) {
-		event.preventDefault(); // Prevent the default action
-		const body = document.body;
-		const themeToggle = document.getElementById('themeToggle');
 
-		if (body.classList.contains('light-mode')) {
-			// If the body has the class 'light-mode', switch to dark mode
-			body.classList.remove('light-mode');
-			localStorage.setItem('theme', 'dark'); // Store the user's preference
-		} else {
-			// If the body has the class 'dark-mode' or no class, switch to light mode
-			body.classList.add('light-mode');
-			localStorage.setItem('theme', 'light'); // Store the user's preference
+	function syncMenuState() {
+		if (!menuToggle || !hamburgerMenu) return;
+		const isMobile = window.innerWidth <= 820;
+		hamburgerMenu.setAttribute('aria-hidden', isMobile ? 'false' : 'true');
+		if (!isMobile && menuToggle.checked) {
+			menuToggle.checked = false;
 		}
-	});
-};
+		hamburgerMenu.setAttribute('aria-expanded', menuToggle.checked ? 'true' : 'false');
+	}
 
-// When the page loads, apply the user's preference
-window.addEventListener('DOMContentLoaded', function() {
-	const theme = localStorage.getItem('theme'); // Get the stored preference
-	const body = document.body;
-	if (theme === 'light') {
-		body.classList.add('light-mode');
+	if (menuToggle && hamburgerMenu) {
+		syncMenuState();
+		window.addEventListener('resize', syncMenuState);
+
+		menuToggle.addEventListener('change', function() {
+			hamburgerMenu.setAttribute('aria-expanded', this.checked ? 'true' : 'false');
+		});
+
+		hamburgerMenu.addEventListener('keydown', function(e) {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				menuToggle.checked = !menuToggle.checked;
+				menuToggle.dispatchEvent(new Event('change'));
+			}
+		});
+
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape' && menuToggle.checked) {
+				menuToggle.checked = false;
+				menuToggle.dispatchEvent(new Event('change'));
+			}
+		});
+
+		if (headerNav) {
+			headerNav.querySelectorAll('a').forEach(function(link) {
+				link.addEventListener('click', function() {
+					if (menuToggle.checked) {
+						menuToggle.checked = false;
+						menuToggle.dispatchEvent(new Event('change'));
+					}
+				});
+			});
+		}
+	}
+
+	function syncThemeButton(isLight) {
+		if (!themeToggle) return;
+		themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+		themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+	}
+
+	const savedTheme = localStorage.getItem('theme');
+	if (savedTheme === 'light') {
+		root.classList.add('light-mode');
+	}
+	syncThemeButton(root.classList.contains('light-mode'));
+
+	if (themeToggle) {
+		themeToggle.addEventListener('click', function(event) {
+			event.preventDefault();
+			const isLight = root.classList.toggle('light-mode');
+			localStorage.setItem('theme', isLight ? 'light' : 'dark');
+			syncThemeButton(isLight);
+		});
 	}
 });

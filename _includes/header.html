@@ -1,27 +1,45 @@
 <header id="siteHeader" role="banner">
     <a href="#bodyHome" class="skip-link">Skip to main content</a>
-    <div id="siteInfo">
-        <picture id="logo"> 
-            <source type="image/webp" srcset="{{ 'assets/images/logo.webp' | relative_url }}">
-            <img alt="Decorative glitchy digital logo" src="{{ 'assets/images/logo512.png' | relative_url }}">
-        </picture>
-        <a href="/" id="homeLink"><h1>Limentum</h1></a>
+    <div class="header-inner">
+        <div id="siteInfo">
+            <picture id="logo">
+                <source type="image/webp" srcset="{{ 'assets/images/logo.webp' | relative_url }}">
+                <img alt="Decorative glitchy digital logo" src="{{ 'assets/images/logo512.png' | relative_url }}">
+            </picture>
+            <a href="/" id="homeLink"><h1>Limentum</h1></a>
+        </div>
+        <input type="checkbox" id="menu-toggle" aria-hidden="true">
+        <nav id="headerNav" aria-label="Header navigation">
+            <ul id="headerNavList">
+                <li><a href="/" {% if page.url == "/" %}id="currentPage" aria-current="page"{% endif %}>home</a></li>
+                <li><a href="/vestige/" {% if page.url contains "/vestige/" %}id="currentPage" aria-current="page"{% endif %}>vestige</a></li>
+                <li><a href="/obfuscation/" {% if page.url contains "/obfuscation/" %}id="currentPage" aria-current="page"{% endif %}>obfuscation</a></li>
+                <li><a href="https://limentum.com" rel="noopener noreferrer">limentum.com</a></li>
+                <li><a href="https://linktr.ee/limentum" rel="noopener noreferrer">social links</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle color theme">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </button>
+            <label for="menu-toggle" class="hamburger-menu" role="button" tabindex="0" aria-controls="headerNavList" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </label>
+        </div>
     </div>
-    <input type="checkbox" id="menu-toggle">
-    <label for="menu-toggle" class="hamburger-menu" role="button" aria-controls="headerNavList" aria-expanded="false" aria-label="Open navigation menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-    </label>
-    <nav id="headerNav" aria-label="Header navigation">
-        <ul id="headerNavList">
-            <li><a href="/" {% if page.url == "/" %}id="currentPage"{% endif %}>home</a></li>
-            <li><a href="/vestige/" {% if page.url contains "/vestige/" %}id="currentPage"{% endif %}>vestige</a></li>
-            <li><a href="/obfuscation/" {% if page.url contains "/obfuscation/" %}id="currentPage"{% endif %}>obfuscation</a></li>
-            <li><a href="https://limentum.com">limentum.com</a></li>
-            <li><a href="https://linktr.ee/limentum">social links</a></li>
-            <li id="themeToggle"><button type="button" aria-label="Toggle theme"><img id="sun" src="{{ 'assets/images/sun.svg' | relative_url }}" alt="Light mode icon"></button></li>
-        </ul>
-    </nav>
 </header>
-<hr>

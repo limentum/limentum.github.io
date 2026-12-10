@@ -5,10 +5,10 @@ layout: default
 {%- unless page.is_index -%}
 <nav aria-label="breadcrumb" id="breadcrumb">
     <ul class="breadcrumb">
-        <li><a href="../">Home</a></li>
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
         <li><a href="/vestige/">Vestige</a></li>
         {%- if page.is_index != true -%}
-        <li><a href="{{ post.url | relative_url }}">Chapter {{ page.chapter }}: {{ page.title }}</a></li>
+        <li aria-current="page">Chapter {{ page.chapter }}: {{ page.title }}</li>
         {%- endif -%}
     </ul>
  </nav>
