@@ -21,7 +21,7 @@ layout: default
 <hr>
 <nav id="chapterNav" aria-label="Chapter navigation">
     <ul>
-        {%- assign sorted_vestige = site.vestige | sort: 'chapter' -%}
+        {%- assign sorted_vestige = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" -%}
         {%- for post in sorted_vestige -%}
         {%- if post.url == page.url -%}
         {%- unless forloop.first -%}
