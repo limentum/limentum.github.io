@@ -1,5 +1,7 @@
 ---
+layout: null
 ---
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>{{ site.url }}/</loc>
@@ -11,15 +13,16 @@
 {%- unless post.is_index == true -%}
 	<url>
 		<loc>{{ site.url }}{{ post.url }}</loc>
-		<lastmod>{{ post.last_updated | date_to_xmlschema }}</lastmod>
+		<lastmod>{{ post.last_updated | default: post.date | default: site.time | date_to_xmlschema }}</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
 {%- endunless -%}
 {%- endfor -%}
+{%- assign vestige_index = site.vestige | where: "is_index", true | first -%}
 	<url>
 		<loc>{{ site.url }}/vestige/</loc>
-		<lastmod>{{ site.last_updated | date_to_xmlschema }}</lastmod>
+		<lastmod>{{ vestige_index.last_updated | default: site.time | date_to_xmlschema }}</lastmod>
 		<changefreq>weekly</changefreq>
 		<priority>0.9</priority>
 	</url>
@@ -28,7 +31,7 @@
 {%- unless post.is_index == true -%}
 	<url>
 		<loc>{{ site.url }}{{ post.url }}</loc>
-		<lastmod>{{ post.last_updated | date_to_xmlschema }}</lastmod>
+		<lastmod>{{ post.last_updated | default: post.date | default: site.time | date_to_xmlschema }}</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.5</priority>
 	</url>
