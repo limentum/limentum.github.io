@@ -6,3 +6,4 @@ _obfuscation
 .jekyll-metadata
 vendor
 .vscode
+.DS_Store
