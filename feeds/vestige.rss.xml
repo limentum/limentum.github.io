@@ -15,7 +15,7 @@ layout: null
 		<item>
 			<title>{{ post.title | xml_escape }}</title>
 			<description>{{ post.excerpt | xml_escape }}</description>
-			<pubDate>{{ post.date | default: post.last_updated | default: site.time | date_to_rfc822 }}</pubDate>
+			<pubDate>{{ post.date | default: post.last_modified_at | default: site.time | date_to_rfc822 }}</pubDate>
 			<link>{{ post.url | absolute_url }}</link>
 			<guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
 		</item>

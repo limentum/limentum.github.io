@@ -2,17 +2,19 @@
 layout: default
 title: Vestige
 description: "Table of contents for Vestige by Limentum."
+permalink: /vestige/
 is_index: true
 chapter: 0
-last_updated: 2024-05-04
+last_modified_at: 2024-05-04
 ---
 <nav aria-label="breadcrumb" id="breadcrumb">
 	<ul class="breadcrumb">
-    	<li><a href="../">Home</a></li>
-    	<li><a href="../vestige/">Vestige</a></li>
+		<li><a href="../">Home</a></li>
+		<li><a href="../vestige/">Vestige</a></li>
 	</ul>
 </nav>
-<small id="useless" aria-hidden="true">a vestige of the puzzle, a fragment of the whole. each unique, imperfect, imperatively connected.</small>
+<small id="useless" aria-hidden="true">a vestige of the puzzle, a fragment of the whole. each unique, imperfect,
+	imperatively connected.</small>
 <nav class="post" id="tableOfContents" aria-label="Vestige chapter navigation">
 	<table>
 		<caption>Table of Contents</caption>
@@ -21,18 +23,19 @@ last_updated: 2024-05-04
 				<th><abbr title="Chapter Number">#</abbr></th>
 				<th>Chapter</th>
 			</tr>
-    	</thead>
-    	<tbody>
-		{%- assign sorted_vestige = site.vestige | sort: 'chapter' -%}
-		{%- for post in sorted_vestige -%}
-		{%- unless post.is_index -%}
+		</thead>
+		<tbody>
+			{%- assign sorted_vestige = site.vestige | sort: 'chapter' -%}
+			{%- for post in sorted_vestige -%}
+			{%- unless post.is_index -%}
 			<tr>
 				<td>{{ post.chapter }}</td>
 				<td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
 			</tr>
-		{%- endunless -%}
-		{%- endfor -%}
+			{%- endunless -%}
+			{%- endfor -%}
 		</tbody>
 	</table>
 </nav>
-<p class="center"><a href="{{ site.baseurl }}/feeds/vestige.xml">Atom Feed</a> / <a href="{{ site.baseurl }}/feeds/vestige.rss.xml">RSS Feed</a></p>
+<p class="center"><a href="{{ site.baseurl }}/feeds/vestige.xml">Atom Feed</a> / <a
+		href="{{ site.baseurl }}/feeds/vestige.rss.xml">RSS Feed</a></p>

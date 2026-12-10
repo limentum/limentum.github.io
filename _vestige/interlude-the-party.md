@@ -3,7 +3,7 @@ layout: vestige
 title: "Interlude: The Party"
 chapter: 3.5
 date: 2012-04-13
-last_updated: 2024-04-10
+last_modified_at: 2024-04-10
 ---
 <small id="useless" aria-hidden="true">a reflection of a reflection of a reflection of a reflec</small>
 <figure markdown="1" aria-label="Plane Crash by Covey">
@@ -163,9 +163,9 @@ I laughed, "Okay, we'll call you when we get there?"
 
 "Sure thing!"
 
-We exchanged our farewells and hung up. The party wasn't for at least another hour or two, so Shae and I had some time to burn, for which I was entirely out of ideas. I figured I could at least spend this time being productive, so I grabbed my laptop and continued writing my English essay as Shae resumed her previous conversation topic of stuff at school that was making her angry. It was entertaining, to be fair. 
+We exchanged our farewells and hung up. The party wasn't for at least another hour or two, so Shae and I had some time to burn, for which I was entirely out of ideas. I figured I could at least spend this time being productive, so I grabbed my laptop and continued writing my English essay as Shae resumed her previous conversation topic of stuff at school that was making her angry. It was entertaining, to be fair.
 
-She was telling me about how Chris had gotten in a fight with this other kid in our grade yesterday after class, which I wasn't lucky enough to witness, but it was obviously all anyone would talk about for basically the entire day today, so word spread around fast. The part I hadn't heard about was that both Chris and the other guy, Nathan, got suspended for a week because of it. Chris was generally an asshole to everybody, including myself, so I didn't feel too bad about that. Although, I didn't know Nathan all that well. 
+She was telling me about how Chris had gotten in a fight with this other kid in our grade yesterday after class, which I wasn't lucky enough to witness, but it was obviously all anyone would talk about for basically the entire day today, so word spread around fast. The part I hadn't heard about was that both Chris and the other guy, Nathan, got suspended for a week because of it. Chris was generally an asshole to everybody, including myself, so I didn't feel too bad about that. Although, I didn't know Nathan all that well.
 
 Other than having a few classes together, I don't think I've ever held an actual conversation with the guy. I think it was safe to assume that Chris was the one who started it, and Shae seemed to agree with me, even though she hadn't seen the fight either.
 
@@ -249,7 +249,7 @@ Our conversation is cut short by the opening door, revealing the familiar dude I
 
 "Oh, look, the Stephenson kid brought his girlfriend!" Chris exclaimed mockingly. He looks back into the house, before peering beside us, "and... Tyler's with you?" he said, inquisitively.
 
-"Always a pleasure, Chris," Shae said, rolling her eyes. 
+"Always a pleasure, Chris," Shae said, rolling her eyes.
 
 Chris was a bit taller than me, with a bit of a stockier build. He had a bit of a beard, but it was pretty patchy, and his hair was a bit longer than most guys at our school. He was wearing a black t-shirt and jeans, which was pretty standard for him. We've known Chris we were younger, but we never really hung out with him. He was always a bit too much.
 
@@ -327,13 +327,13 @@ I hold down the A button and pull the joystick as far to the right as possible. 
 
 The distance I managed to gain on Alex isn’t by a whole lot, but there’s only about a quarter of the track left before we reach the finish line, so I have a chance at winning this. The track hurriedly changes from the forest as it reenters the main track. The long, straight roads seem to end as the road becomes a slow series of sharp turns, never giving me the opportunity to get back up to speed. The high top speed was my only advantage, because at every corner we take, I turn my camera around, revealing the other cars inching closer and closer to me.
 
-I can see the finish line on the mini-map, just a few more turns away. I know that I’m not gonna be able to distance myself from Alex and the others at this point, so my only feasible strategy is to keep moving, cutting the corners as fast as I can, and getting to the finish line before they can pass me. Unfortunately, Alex’s car seems to be getting too close for comfort now, meaning I might have to take some risks to ensure I can stay in first. As we approach the final turn, leading into the finish line, I realise I’m gonna have to try to drift this corner. 
+I can see the finish line on the mini-map, just a few more turns away. I know that I’m not gonna be able to distance myself from Alex and the others at this point, so my only feasible strategy is to keep moving, cutting the corners as fast as I can, and getting to the finish line before they can pass me. Unfortunately, Alex’s car seems to be getting too close for comfort now, meaning I might have to take some risks to ensure I can stay in first. As we approach the final turn, leading into the finish line, I realise I’m gonna have to try to drift this corner.
 
 In a final plea to win, I push down on the A button, pulling the handbrake. The car starts to smoothly skid around the corner. Luckily, there are barriers on the sides of the road this time, preventing me from sliding onto the grass. To my surprise, the drift seems to work better than expected. That is until I, like the fucking idiot I am, make a slight overcorrection towards the left barriers as I exit the drift. I managed to avoid driving directly into the wall, but it did slow me down a bit.
 
-Alex is immediately behind me, and I put all of my strength into accelerating towards the finish line. I’d be fucked if I broke the controller, cause I can’t really afford the fifty dollars to buy a new one, but winning this race is more important to me at the moment. The finish line is only about five-hundred metres away, and Alex is slowly beginning to pass. 
+Alex is immediately behind me, and I put all of my strength into accelerating towards the finish line. I’d be fucked if I broke the controller, cause I can’t really afford the fifty dollars to buy a new one, but winning this race is more important to me at the moment. The finish line is only about five-hundred metres away, and Alex is slowly beginning to pass.
 
-All I can do at this point is push the gas as much as I can, and pray that I can cross the finish line before he can get back into first place. The finish line gets closer and closer, it seems it’s gonna be too close for me to accurately tell the winner. 
+All I can do at this point is push the gas as much as I can, and pray that I can cross the finish line before he can get back into first place. The finish line gets closer and closer, it seems it’s gonna be too close for me to accurately tell the winner.
 
 I can feel my heart pounding in my chest from how stressful this fucking game has been, and now, we’re about to find out whose efforts paid off. As each car makes its way over the finish line, each of our dedicated sections of the screen turns to slow motion. When it’s finally over, the text fades in on each screen, revealing our place...
 
@@ -389,49 +389,49 @@ They seem to pause for a moment, and the sound of a single set of footsteps can 
 
 "Yeah, you do that! Less competition for me," Alex exclaims, laughing to himself.
 
-"Hey, I can still beat your ass at this game, I know exactly which car to pick this time!" Elliot argued. 
+"Hey, I can still beat your ass at this game, I know exactly which car to pick this time!" Elliot argued.
 
 "Yeah, right! Guess we’ll find out!"
 
-I leave as the three start up another game, kind of glad I don’t have to have another near-heart attack from playing again. When I get back into the dimly lit hallway, Tyler is nowhere to be seen. 
+I leave as the three start up another game, kind of glad I don’t have to have another near-heart attack from playing again. When I get back into the dimly lit hallway, Tyler is nowhere to be seen.
 
-I look around, heading into the main room of the house to see if I can spot him. It’s pretty difficult to see anything, because of how dim it is here, plus the sheer amount of people crowding up the place. Despite that, I manage to spot the guy a ways away, hurrying quickly into the bathroom. 
+I look around, heading into the main room of the house to see if I can spot him. It’s pretty difficult to see anything, because of how dim it is here, plus the sheer amount of people crowding up the place. Despite that, I manage to spot the guy a ways away, hurrying quickly into the bathroom.
 
-As I shove my way through a few groups of teens, I almost fall over a few times, gaining confused stares from a few in the room. I lightly knock on the bathroom door, waiting for a response, "Hey, you okay Tyler?" After a few moments, I’m returned with no answer, "...Tyler-" Before I can finish my sentence, Tyler swiftly pulls open the bathroom door, pulling me in and shutting the door behind me, before sitting down on the side of the bathtub. As I’m about to say something, I hear the sound of him sniffling. 
+As I shove my way through a few groups of teens, I almost fall over a few times, gaining confused stares from a few in the room. I lightly knock on the bathroom door, waiting for a response, "Hey, you okay Tyler?" After a few moments, I’m returned with no answer, "...Tyler-" Before I can finish my sentence, Tyler swiftly pulls open the bathroom door, pulling me in and shutting the door behind me, before sitting down on the side of the bathtub. As I’m about to say something, I hear the sound of him sniffling.
 
 ...Is he crying?
 
-"Hey, what’s going on?" I ask, trying to figure out what’s happening. 
+"Hey, what’s going on?" I ask, trying to figure out what’s happening.
 
 "I- I don’t know if I can do this..." he mumbles, his voice cracking.
 
 "Do what?" I ask, trying to keep my voice calm.
 
-"...I shouldn’t have come here." 
+"...I shouldn’t have come here."
 
 "Tyler, you can’t just say that and not tell me what’s going on," I said, trying to keep my voice firm.
 
-He doesn’t say anything, instead opting to keep his head down, his hands covering his face. The sound of him sniffling is still pretty noticeable, and I can hear him trying to keep his breathing steady. I can’t see his face, but I can tell he’s crying. 
+He doesn’t say anything, instead opting to keep his head down, his hands covering his face. The sound of him sniffling is still pretty noticeable, and I can hear him trying to keep his breathing steady. I can’t see his face, but I can tell he’s crying.
 
 "Hey, it’s okay, you can tell me what’s going on," I say, trying to reassure him.
 
-"I- I don’t think I can-" 
+"I- I don’t think I can-"
 
 "It’s fine, you don’t have to tell me if you don’t want to," I say, trying to keep my voice calm.
 
-He raises his head for a moment to look at me, trying to find words to say, instead opting to go back to crying, head in his hands. I’ve never been good with these situations. I sit down next to him, putting my hand on his upper back, softly patting. 
+He raises his head for a moment to look at me, trying to find words to say, instead opting to go back to crying, head in his hands. I’ve never been good with these situations. I sit down next to him, putting my hand on his upper back, softly patting.
 
-"I’m sorry- I’m a fucking idiot. I shouldn’t have asked you to come." 
+"I’m sorry- I’m a fucking idiot. I shouldn’t have asked you to come."
 
 "Hey! I’ve been having fun! Don’t worry about me, it seems like you’re the one who shouldn’t have come," I joke in some effort to lighten the mood.  
 
-Shit, was that inconsiderate of me to say? 
+Shit, was that inconsiderate of me to say?
 
-To my surprise, he manages to let out a light laugh, "Yeah, I’m starting to realise that." 
+To my surprise, he manages to let out a light laugh, "Yeah, I’m starting to realise that."
 
-"...Do you wanna leave, then? They know I didn’t want to go here in the first place, so you could just say you’re being nice and walking me home." I didn’t know if he would actually take up that offer, but I know some guys have a weird thing about not wanting to seem ‘uncool’ and leaving a party early was definitely considered that. 
+"...Do you wanna leave, then? They know I didn’t want to go here in the first place, so you could just say you’re being nice and walking me home." I didn’t know if he would actually take up that offer, but I know some guys have a weird thing about not wanting to seem ‘uncool’ and leaving a party early was definitely considered that.
 
-He thinks for a moment, still sniffling pretty noticeably. "...okay, just- give me a minute, I don’t want to go out there looking like this," he mumbles, looking towards the door. 
+He thinks for a moment, still sniffling pretty noticeably. "...okay, just- give me a minute, I don’t want to go out there looking like this," he mumbles, looking towards the door.
 
 "Yeah, that’s fine," I said.
 
@@ -449,35 +449,35 @@ I open the bathroom door, grabbing his arm as I lead him out into the main room.
 
 "Oh? And what did you two get up to in there?" Chris remarked, laughing, "I didn’t know you guys were THAT kind of friends!"
 
-God damnit. This stupid fucking guy. 
+God damnit. This stupid fucking guy.
 
-"Yeah, it’s too loud out here for me, I needed a break, he came with." I explained, Tyler standing closely behind me with a confused look on his face. Just roll with it, dude, I think to myself, knowing I probably shouldn’t say that out loud. 
+"Yeah, it’s too loud out here for me, I needed a break, he came with." I explained, Tyler standing closely behind me with a confused look on his face. Just roll with it, dude, I think to myself, knowing I probably shouldn’t say that out loud.
 
-"You know, I would believe that, but normal people actually just go outside when they need a break," he replied. 
+"You know, I would believe that, but normal people actually just go outside when they need a break," he replied.
 
-"Well, hey! That’s where we’re going right now, so it all checks out!" I say in the bitchiest voice I can muster. 
+"Well, hey! That’s where we’re going right now, so it all checks out!" I say in the bitchiest voice I can muster.
 
-"Heh, sure thing, Jake," he said, sounding weirdly satisfied with himself. I didn’t want to spend any more time in this fucking house than I needed to, especially while talking to Chris, so I continue on, pulling Tyler by the hand towards the exit. After a few moments, we made it to the front door. I promptly open it and we both head outside. 
+"Heh, sure thing, Jake," he said, sounding weirdly satisfied with himself. I didn’t want to spend any more time in this fucking house than I needed to, especially while talking to Chris, so I continue on, pulling Tyler by the hand towards the exit. After a few moments, we made it to the front door. I promptly open it and we both head outside.
 
-We’re immediately greeted by the light of the moon and the starry sky as we head down the walkway toward the street. One of the few benefits of living in such a backwater town was the absence of any significant light pollution. I’ve been to Portland a few times for school field trips and such, and seeing the sheer difference in visible stars was absolutely staggering. I could only imagine what it would look like to go stargazing in the middle of nowhere. 
+We’re immediately greeted by the light of the moon and the starry sky as we head down the walkway toward the street. One of the few benefits of living in such a backwater town was the absence of any significant light pollution. I’ve been to Portland a few times for school field trips and such, and seeing the sheer difference in visible stars was absolutely staggering. I could only imagine what it would look like to go stargazing in the middle of nowhere.
 
-"At least it’s a nice night out." I said. 
+"At least it’s a nice night out." I said.
 
-"Yeah..." Tyler replied, his mind clearly in a completely different place. 
+"Yeah..." Tyler replied, his mind clearly in a completely different place.
 
-"I should probably tell Shae where we went, so she doesn’t freak out trying to find us back there." I joked, pulling out my cell phone. Texting on my flip phone was an arduous task, but I didn’t want to call her, so I had not much of a choice. 
+"I should probably tell Shae where we went, so she doesn’t freak out trying to find us back there." I joked, pulling out my cell phone. Texting on my flip phone was an arduous task, but I didn’t want to call her, so I had not much of a choice.
 
-I send the text, and close my phone, returning it to my pocket. As we walk down the road, we stew in the silence, the only auditory sounds coming from the party still close by, and the local crickets chirping. 
+I send the text, and close my phone, returning it to my pocket. As we walk down the road, we stew in the silence, the only auditory sounds coming from the party still close by, and the local crickets chirping.
 
-I won’t lie, as much as I usually appreciate quiet, this is the loudest silence I’ve ever been stuck in. It goes on for more than five minutes. I could tell he wanted to say something, and I was eager to find out whatever was going on that started this in the first place. But, as the coward I am, I try to lighten the mood. 
+I won’t lie, as much as I usually appreciate quiet, this is the loudest silence I’ve ever been stuck in. It goes on for more than five minutes. I could tell he wanted to say something, and I was eager to find out whatever was going on that started this in the first place. But, as the coward I am, I try to lighten the mood.
 
-"Hopefully that satisfies your quota for me going to parties with you for a while, cause I do not plan on having the energy for something like that again for at least a few months." I said, awkwardly laughing. He doesn’t respond, at least for a while, as he raises his hand, scratching the back of his neck nervously. "...Uhh, are you sure you don’t wanna talk about it? I mean-" 
+"Hopefully that satisfies your quota for me going to parties with you for a while, cause I do not plan on having the energy for something like that again for at least a few months." I said, awkwardly laughing. He doesn’t respond, at least for a while, as he raises his hand, scratching the back of his neck nervously. "...Uhh, are you sure you don’t wanna talk about it? I mean-"
 
-"Can I tell you something?" he interrupted, his voice still cracking as it was in the bathroom. 
+"Can I tell you something?" he interrupted, his voice still cracking as it was in the bathroom.
 
-"...Sure?" I replied, slightly confused. 
+"...Sure?" I replied, slightly confused.
 
-"It’s just that- I don’t really know- like what-" 
+"It’s just that- I don’t really know- like what-"
 
 "-to say? Just think for a minute. No rush." That’s what my dad always says whenever my mind spirals. I used to be really anxious, although I’ve been getting better at controlling my thoughts in the past few years.
 
@@ -487,97 +487,97 @@ When I went to text Shae a few minutes ago, my phone’s clock read 9:48 PM. I�
 
 Well... can’t say that’s exactly what I was expecting. Was I expecting anything in particular? I honestly don’t know anymore. His words took me by surprise, my brain is kind of scrambled right now. I look over at him - he’s looking back at me, probably trying to gauge my reaction. I did my best to conceal any facial reaction, but it’s pretty clear that my lack of a response is starting to become noticeable.
 
-"...You... think?" 
+"...You... think?"
 
-"Well, I don’t know. I guess I’ve just been thinking for a while, and it makes sense... all things considered," he replied anxiously. 
+"Well, I don’t know. I guess I’ve just been thinking for a while, and it makes sense... all things considered," he replied anxiously.
 
 "That- that’s great!" I say, attempting to sound genuinely supportive. "Does anyone else know?"
 
 "I only realised relatively recently, so... no. But compared to anyone else, I probably trust you the most to not tell anyone?" he said, looking over at me again.
 
-"Well, I appreciate the completely undeserved confidence you have in me," I joked, realising too late that now probably isn’t the time for that. "Yeah, I promise I won’t tell anyone." 
+"Well, I appreciate the completely undeserved confidence you have in me," I joked, realising too late that now probably isn’t the time for that. "Yeah, I promise I won’t tell anyone."
 
 "Thank you," he replies, a genuine smile strewn across his face.  
 
-A few minutes go by as we walk down the road, absorbing the positive energy we created. Having only known Tyler for a little over two months, it definitely surprised me knowing that he trusted me more than anyone else to keep a secret like that... I mean, despite the short amount of time since I met him, I’m as close to him as I’ve been to Shaela for the past eight years. Maybe even closer? I barely even tell Shae about my actual problems, at least the non-surface level stuff. So yeah, I guess it makes sense that he would trust me with something so important, I know I would absolutely trust him if it were me in that situation. 
+A few minutes go by as we walk down the road, absorbing the positive energy we created. Having only known Tyler for a little over two months, it definitely surprised me knowing that he trusted me more than anyone else to keep a secret like that... I mean, despite the short amount of time since I met him, I’m as close to him as I’ve been to Shaela for the past eight years. Maybe even closer? I barely even tell Shae about my actual problems, at least the non-surface level stuff. So yeah, I guess it makes sense that he would trust me with something so important, I know I would absolutely trust him if it were me in that situation.
 
-"...So, do you think you’re gonna tell your dad?" 
+"...So, do you think you’re gonna tell your dad?"
 
-He didn’t say anything for a moment as he stared down at the ground beneath him, "I’ll probably have to tell him soon, if he has to find out from some asshole that isn’t me it’d make it ten times more difficult than if I just said it myself." 
+He didn’t say anything for a moment as he stared down at the ground beneath him, "I’ll probably have to tell him soon, if he has to find out from some asshole that isn’t me it’d make it ten times more difficult than if I just said it myself."
 
-I agreed, and we let the conversation cut itself off as we finally approached Tyler’s house. I followed him up the walkway and stood on the patio, making sure he actually got inside. He tries the doorknob eagerly, to no avail. Realising that it was locked, he reaches into his pocket for his key - again, to no avail. 
+I agreed, and we let the conversation cut itself off as we finally approached Tyler’s house. I followed him up the walkway and stood on the patio, making sure he actually got inside. He tries the doorknob eagerly, to no avail. Realising that it was locked, he reaches into his pocket for his key - again, to no avail.
 
-"You’ve gotta be fucking kidding me," Tyler mumbled under his breath, clearly done with tonight. All of the lights were off in the house, signalling that his dad was not awake. 
+"You’ve gotta be fucking kidding me," Tyler mumbled under his breath, clearly done with tonight. All of the lights were off in the house, signalling that his dad was not awake.
 
-"Maybe you’ll wake him up if you knock? Then he can let you in." 
+"Maybe you’ll wake him up if you knock? Then he can let you in."
 
-"Nonono, he thinks I’m staying at your place! If he finds out I went to a party I’m in deep shit," he whispered. 
+"Nonono, he thinks I’m staying at your place! If he finds out I went to a party I’m in deep shit," he whispered.
 
-Of course. If I had to lie to my parents, why would I expect anything different from anyone else? 
+Of course. If I had to lie to my parents, why would I expect anything different from anyone else?
 
-"Okay, uhh... maybe we can make that lie... not a lie?" I said, sounding weirder than I’d hoped. 
+"Okay, uhh... maybe we can make that lie... not a lie?" I said, sounding weirder than I’d hoped.
 
-Tyler looked at me, confused for a moment, eyes widening as he realised what I meant, "I can’t let you do that, I’ve already forced you through too much shit tonight." 
+Tyler looked at me, confused for a moment, eyes widening as he realised what I meant, "I can’t let you do that, I’ve already forced you through too much shit tonight."
 
-"Oh, come on, of course you can sleep at my place for the night! My parents think I’m at your house right now, so I can just tell them that we both went over there early in the morning. They love you anyway, so it won’t be a problem!" 
+"Oh, come on, of course you can sleep at my place for the night! My parents think I’m at your house right now, so I can just tell them that we both went over there early in the morning. They love you anyway, so it won’t be a problem!"
 
 He didn’t move at all, still looking reluctant, "You sure it won’t be... weird? I don’t want to put you in an awkward situation cause of w-"
 
-"Dude, that couch in my room has a hide-a-bed if you don’t want to share mine. Either way, we’re friends, aren’t we? I trust you." 
+"Dude, that couch in my room has a hide-a-bed if you don’t want to share mine. Either way, we’re friends, aren’t we? I trust you."
 
-After a few moments of silence, he speaks up, "...I guess so-" 
+After a few moments of silence, he speaks up, "...I guess so-"
 
-"Great, then it’s settled!" I said, putting my arm around his shoulder as I led him back down the walkway. 
+"Great, then it’s settled!" I said, putting my arm around his shoulder as I led him back down the walkway.
 <hr>
-We make it to my place, walking up the creaky wooden steps of my patio as I fish the house key out of my pocket. Tyler's standing closely behind me, looking awkward as ever, clearly not knowing what to do with his hands as he switches between putting them in his pockets and clasping them together. 
+We make it to my place, walking up the creaky wooden steps of my patio as I fish the house key out of my pocket. Tyler's standing closely behind me, looking awkward as ever, clearly not knowing what to do with his hands as he switches between putting them in his pockets and clasping them together.
 
-I turn the key on the lock and try the door, noticing that It's completely pitch black inside the house. My parents usually go to bed at 10 PM, and it was well past that at this point. I lock the door behind us as I reach for my pocket, grabbing my phone and flipping it open to use as a barely-useful flashlight. 
+I turn the key on the lock and try the door, noticing that It's completely pitch black inside the house. My parents usually go to bed at 10 PM, and it was well past that at this point. I lock the door behind us as I reach for my pocket, grabbing my phone and flipping it open to use as a barely-useful flashlight.
 
-I take Tyler's wrist as I lead him through the furniture of my living room and up the stairs. The only sounds in the house come from the soft ticking of a clock in the kitchen, the sound of which has always freaked me out whenever I'd come downstairs at three in the morning. Despite my best efforts to be as quiet as possible, the old wooden boards of the stairs prove my effort to be futile as they creak with every step. I can only hope that both of my parents have fallen asleep by now, or else they'd definitely have heard us. As I take Tyler down the hallway, walls strung with various family photos and art fit for a motel, I hear no sounds coming from the master bedroom, relaxing some of my tension. 
+I take Tyler's wrist as I lead him through the furniture of my living room and up the stairs. The only sounds in the house come from the soft ticking of a clock in the kitchen, the sound of which has always freaked me out whenever I'd come downstairs at three in the morning. Despite my best efforts to be as quiet as possible, the old wooden boards of the stairs prove my effort to be futile as they creak with every step. I can only hope that both of my parents have fallen asleep by now, or else they'd definitely have heard us. As I take Tyler down the hallway, walls strung with various family photos and art fit for a motel, I hear no sounds coming from the master bedroom, relaxing some of my tension.
 
-Once we make it to my room, I breathe a sigh of relief as I turn on the overhead light, hoping my mom doesn’t find out and try to lecture me in the morning, "Okay, hide-a-bed or mine, your choice!" 
+Once we make it to my room, I breathe a sigh of relief as I turn on the overhead light, hoping my mom doesn’t find out and try to lecture me in the morning, "Okay, hide-a-bed or mine, your choice!"
 
-"Hide-a-bed," he replies. 
+"Hide-a-bed," he replies.
 
-"Sure thing, lemme show you how to set it up," I say as I remove each couch cushion one by one. The couch is sitting directly under my massive bedroom window, illuminated by the glow of the moon. Under the cushions is a black folded-up contraption, bearing a metal handle. I grab the handle and start pulling the bed out from the couch. As the first section of the bed comes out, Tyler stands next to me and helps unfold the second section, and finally the third. 
+"Sure thing, lemme show you how to set it up," I say as I remove each couch cushion one by one. The couch is sitting directly under my massive bedroom window, illuminated by the glow of the moon. Under the cushions is a black folded-up contraption, bearing a metal handle. I grab the handle and start pulling the bed out from the couch. As the first section of the bed comes out, Tyler stands next to me and helps unfold the second section, and finally the third.
 
-I move over to open the closet door, "I have some spare pillows and blankets in here." 
+I move over to open the closet door, "I have some spare pillows and blankets in here."
 
-"So, why do you have a spare bed... thing... in your room anyway?" he asked. 
+"So, why do you have a spare bed... thing... in your room anyway?" he asked.
 
-"My cousins’ family came to visit from the other side of the country a few years back, so my parents made the cousins stay in my room and gave me our old couch that used to be in the living room. They were here for two weeks, it was fucking awful," I remarked, pulling a comforter out of the closet and unfolding it out on the mattress. 
+"My cousins’ family came to visit from the other side of the country a few years back, so my parents made the cousins stay in my room and gave me our old couch that used to be in the living room. They were here for two weeks, it was fucking awful," I remarked, pulling a comforter out of the closet and unfolding it out on the mattress.
 
-"That sounds miserable," Tyler sympathized. 
+"That sounds miserable," Tyler sympathized.
 
-"It was, but hey, now I got a sick as fuck couch in my room! And it works as a great place for certain friends to sleep when they wanna spend the night," I said sarcastically, looking over at Tyler as I grabbed the pillows from the closet, tossing them to one end of the bed. 
+"It was, but hey, now I got a sick as fuck couch in my room! And it works as a great place for certain friends to sleep when they wanna spend the night," I said sarcastically, looking over at Tyler as I grabbed the pillows from the closet, tossing them to one end of the bed.
 
-He turned his head, baffled, "Was that a dig on me?" he questioned. 
+He turned his head, baffled, "Was that a dig on me?" he questioned.
 
-"Depends on how you took it I suppose," I replied, smiling cunningly. 
+"Depends on how you took it I suppose," I replied, smiling cunningly.
 
-"You’re the one who offered, dude- are you sure you didn’t drink at the party? You’ve at least doubled your usual level of sarcasm," he retorted. 
+"You’re the one who offered, dude- are you sure you didn’t drink at the party? You’ve at least doubled your usual level of sarcasm," he retorted.
 
-"Nope, unless somebody spiked my soda!" I joked, but the realisation slowly set in, "Oh shit- maybe someone spiked my soda?!?" 
+"Nope, unless somebody spiked my soda!" I joked, but the realisation slowly set in, "Oh shit- maybe someone spiked my soda?!?"
 
-"Don’t freak out, I seriously doubt someone would spike your drink," 
+"Don’t freak out, I seriously doubt someone would spike your drink,"
 
-"God, I hope so, if my parents found out I went to that party, that’d be one thing, but if I got drunk? I doubt I’d see the outside world for months," I sighed. 
+"God, I hope so, if my parents found out I went to that party, that’d be one thing, but if I got drunk? I doubt I’d see the outside world for months," I sighed.
 
-"Even if you were drunk, you wouldn't *still* be drunk in the morning for them to find out, anyway." 
+"Even if you were drunk, you wouldn't *still* be drunk in the morning for them to find out, anyway."
 
-"Yeah, I guess you’re right," I said, letting out a yawn shortly thereafter. "Fuck, I didn’t realise how tired I am." Looking at my alarm clock, it was 10:37 PM. That wasn’t terribly late, I’ve definitely stayed up later when there was an assignment due the next day that I forgot about, but even before I met up with Alex and Elliot, that party was just wearing me down. "At least I can sleep in tomorrow. You sure you don’t need anything before I pass out from exhaustion?" 
+"Yeah, I guess you’re right," I said, letting out a yawn shortly thereafter. "Fuck, I didn’t realise how tired I am." Looking at my alarm clock, it was 10:37 PM. That wasn’t terribly late, I’ve definitely stayed up later when there was an assignment due the next day that I forgot about, but even before I met up with Alex and Elliot, that party was just wearing me down. "At least I can sleep in tomorrow. You sure you don’t need anything before I pass out from exhaustion?"
 
-"No, I’m okay, I think. And, thank you... Jake," he replied, smiling at me. 
+"No, I’m okay, I think. And, thank you... Jake," he replied, smiling at me.
 
-"No problem, dude!" I quietly exclaimed as I turned off the bedroom lights and hopped into bed. I can practically feel my muscles dissolve as I lean into the mattress, pulling the heavy blankets over me as I close my eyes. 
+"No problem, dude!" I quietly exclaimed as I turned off the bedroom lights and hopped into bed. I can practically feel my muscles dissolve as I lean into the mattress, pulling the heavy blankets over me as I close my eyes.
 
-I can’t help but feel something itching in the back of my brain. I never did find out why Tyler was even crying back at the party. Was it related to what he told me after? He sounded pretty upset when he was talking to whoever it was in the hallway, too, so maybe that was why? We’ve already talked about so much shit tonight, though, and I definitely did not have the energy to have another huge conversation about something like that. It could definitely wait until tomorrow. 
+I can’t help but feel something itching in the back of my brain. I never did find out why Tyler was even crying back at the party. Was it related to what he told me after? He sounded pretty upset when he was talking to whoever it was in the hallway, too, so maybe that was why? We’ve already talked about so much shit tonight, though, and I definitely did not have the energy to have another huge conversation about something like that. It could definitely wait until tomorrow.
 
 Soon, I feel my consciousness drift away, the only sound I can make out being the slow breathing of Tyler, across the room.
 <hr>
 As I wake up, I’m blinded by the bright sun shining in through my windows, directly into my eyes. I glance over at my alarm clock, feeling incredibly groggy and sore, noticing that it’s 11:13 AM. Usually, the latest I’d sleep in on weekends was only around ten, but I guess it took a lot of my energy yesterday to try to tune the party out. At least it’s over.  
 
-I slowly sit up, yawning as I lean back against the bed frame. I glanced around the room, noticing that the hide-a-bed had been folded back into the couch, Tyler nowhere to be seen. I reach over to my bedside table to check my phone, finding an unread text from him, sent a few hours ago. 
+I slowly sit up, yawning as I lean back against the bed frame. I glanced around the room, noticing that the hide-a-bed had been folded back into the couch, Tyler nowhere to be seen. I reach over to my bedside table to check my phone, finding an unread text from him, sent a few hours ago.
 
 **Tyler**: *hey*
 
@@ -585,52 +585,52 @@ I slowly sit up, yawning as I lean back against the bed frame. I glanced around 
 
 **Tyler**: *will call u later, might have somthin big i wanna share, will see*
 
-A pair of oddly cryptic messages. Guess that confirms he isn’t here anymore. I wonder what he wants to talk about? I hope it’s not anything bad. 
+A pair of oddly cryptic messages. Guess that confirms he isn’t here anymore. I wonder what he wants to talk about? I hope it’s not anything bad.
 
-At least it was a Saturday, meaning that I had full permission to be a slob. I get out of bed, deciding to skip my usual shower until after breakfast. Other than the snacks that were out at the party, I ate practically nothing last night. I could almost feel my stomach turning itself inside out, so I hurried out of my room and downstairs to the kitchen to have some breakfast. 
+At least it was a Saturday, meaning that I had full permission to be a slob. I get out of bed, deciding to skip my usual shower until after breakfast. Other than the snacks that were out at the party, I ate practically nothing last night. I could almost feel my stomach turning itself inside out, so I hurried out of my room and downstairs to the kitchen to have some breakfast.
 
-The first thing I notice when I get downstairs is my mom, sitting on the couch with a book. I head straight to the kitchen, trying not to make myself stand out. 
+The first thing I notice when I get downstairs is my mom, sitting on the couch with a book. I head straight to the kitchen, trying not to make myself stand out.
 
-"Jake! Finally woken up, I see," she remarked, still looking at her book. 
+"Jake! Finally woken up, I see," she remarked, still looking at her book.
 
-"Hey, mom!" There’s a moment of silence as I grab a bowl out of the cupboard, as well as a box of cereal, and begin to pour. 
+"Hey, mom!" There’s a moment of silence as I grab a bowl out of the cupboard, as well as a box of cereal, and begin to pour.
 
-She speaks up, "Your friend Tyler seemed to be in a hurry to leave this morning, anything I should know about?" 
+She speaks up, "Your friend Tyler seemed to be in a hurry to leave this morning, anything I should know about?"
 
-"...Not that I know of? Like what?" I questioned as I poured some milk from the fridge, grabbed a spoon, and sat at the kitchen counter. 
+"...Not that I know of? Like what?" I questioned as I poured some milk from the fridge, grabbed a spoon, and sat at the kitchen counter.
 
-"Well, it’s not like we didn’t notice that you weren’t home by ten like your father asked you to be, so obviously you must have a good excuse for why you didn’t at least call to let us know you’d be late?" she replied. I could tell when she started talking all responsible-parent-like, it meant that she was gonna lecture me about something. 
+"Well, it’s not like we didn’t notice that you weren’t home by ten like your father asked you to be, so obviously you must have a good excuse for why you didn’t at least call to let us know you’d be late?" she replied. I could tell when she started talking all responsible-parent-like, it meant that she was gonna lecture me about something.
 
-I sighed, thinking of the right thing to say. "...Well, Tyler was going through some things... so I was trying to help him with that, I guess. Time just kinda flew by and I wasn’t able to get home ‘till later." 
+I sighed, thinking of the right thing to say. "...Well, Tyler was going through some things... so I was trying to help him with that, I guess. Time just kinda flew by and I wasn’t able to get home ‘till later."
 
-"So he spent the night here? Weren’t you at his house?" she asked as I ate a spoonful of cereal. 
+"So he spent the night here? Weren’t you at his house?" she asked as I ate a spoonful of cereal.
 
-"Yeah... we went out for a bit and once I noticed how late it was I offered to let him spend the night at our house since it was closer," I said. Almost entirely a lie, but definitely preferable to the truth. 
+"Yeah... we went out for a bit and once I noticed how late it was I offered to let him spend the night at our house since it was closer," I said. Almost entirely a lie, but definitely preferable to the truth.
 
 "Jake..." she said, setting her book down on the coffee table in front of the couch, walking over to me, and resting a hand on my shoulder. "You’re sixteen now, obviously we don’t expect you to tell us everything you’re up to nowadays. But we worry about you! I worry about you. Just for future reference, please let us know if you’re gonna be home late or anything like that."
 
-"Okay, I’ll keep that in mind," I said, looking up at her. 
+"Okay, I’ll keep that in mind," I said, looking up at her.
 
-"Great! Now, I have to go meet a friend for lunch, try not to burn the house down while I’m out!" she said as she grabbed her purse and keys off of the counter, hurring out the door. 
+"Great! Now, I have to go meet a friend for lunch, try not to burn the house down while I’m out!" she said as she grabbed her purse and keys off of the counter, hurring out the door.
 
-"No promises, love you!" I said as she closed the door behind her. 
+"No promises, love you!" I said as she closed the door behind her.
 
-Well, I guess that went... better than expected? I doubt she believed that story I made up, but I guess as long as I don’t break curfew without telling them, I should be fine. 
+Well, I guess that went... better than expected? I doubt she believed that story I made up, but I guess as long as I don’t break curfew without telling them, I should be fine.
 
-Having the house to myself wasn’t totally uncommon. Considering my dad was gone during the day five days a week, and my mom would head out to go meet friends or run errands pretty often, I got some much needed alone time often enough to not go mad. 
+Having the house to myself wasn’t totally uncommon. Considering my dad was gone during the day five days a week, and my mom would head out to go meet friends or run errands pretty often, I got some much needed alone time often enough to not go mad.
 
-As I finish my bowl of cereal, I realise that I probably should go shower as soon as possible, considering the night I had. I put my bowl and spoon in the dishwasher and head back upstairs. I grab a towel from my room and head into the bathroom, grabbing my various fur care products out of the cabinet for after the shower. As I turn the shower on, I hear the sound of my ringtone going off in the pocket of my pants on the floor. I sigh annoyedly, walking over and trying to figure out which pocket my phone was in. When I flip open the phone, the Caller ID reads out Tyler’s name. 
+As I finish my bowl of cereal, I realise that I probably should go shower as soon as possible, considering the night I had. I put my bowl and spoon in the dishwasher and head back upstairs. I grab a towel from my room and head into the bathroom, grabbing my various fur care products out of the cabinet for after the shower. As I turn the shower on, I hear the sound of my ringtone going off in the pocket of my pants on the floor. I sigh annoyedly, walking over and trying to figure out which pocket my phone was in. When I flip open the phone, the Caller ID reads out Tyler’s name.
 
-"Tyler! What’s up?" I ask eagerly, hoping to find out what the news he cryptically texted about was. 
+"Tyler! What’s up?" I ask eagerly, hoping to find out what the news he cryptically texted about was.
 
-"Jake- fuck, I messed up, I shouldn’t have- what am I gonna do?" he said anxiously, sounding almost out of breath. 
+"Jake- fuck, I messed up, I shouldn’t have- what am I gonna do?" he said anxiously, sounding almost out of breath.
 
-"Hey! Slow down, what’s wrong?" I questioned. 
+"Hey! Slow down, what’s wrong?" I questioned.
 
-"I’m such a fucking idiot! Why did I think this would be a good idea? Jake, I’m so sorry-" 
+"I’m such a fucking idiot! Why did I think this would be a good idea? Jake, I’m so sorry-"
 
-"Tyler! Calm. Down. Just take a few deep breaths," I said. After a few moments, I can hear his breathing steadying on the other side of the call. "Okay, good. Now, what’s wrong?" 
+"Tyler! Calm. Down. Just take a few deep breaths," I said. After a few moments, I can hear his breathing steadying on the other side of the call. "Okay, good. Now, what’s wrong?"
 
-There’s a short pause as he tries to find the right words to say. It sounds like he’s been crying. What the fuck has been the past twenty-four hours? 
+There’s a short pause as he tries to find the right words to say. It sounds like he’s been crying. What the fuck has been the past twenty-four hours?
 
 "Can- do you think I could crash at y- your place for a few more nights?"

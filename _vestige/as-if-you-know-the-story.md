@@ -3,7 +3,7 @@ layout: vestige
 title: As If You Know the Story
 chapter: 2
 date: 2017-03-12
-last_updated: 2024-04-10
+last_modified_at: 2024-04-10
 ---
 <small id="useless" aria-label="The End of the World by Sylvia Dee" aria-hidden="true">why does the sun go on shining? Why does the sea rush to shore? Don't they know it's the end of the world? 'Cause you don't love me anymore.</small>
 <figure markdown="1" aria-label="Age of Adz by Sufjan Stevens">
@@ -133,7 +133,7 @@ I paused for a second, "...Closer to the truth than I'd like to admit. But I als
 
 "I'm sure," I said, rolling my eyes. "I'm sure."
 
-As we drive down the highway towards the cabin, the morning sunlight reflects off of the lake. I've always hated posting pictures of myself online, so my social media pages were typically just taken up by landscape photos, and the lake was a huge subject for me. I thought I wanted to be a professional photographer growing up, and I took basically any photography course that I could find at high school. But for a small town school photography department, they were definitely limited in the availability of equipment that wasn't twenty years old. 
+As we drive down the highway towards the cabin, the morning sunlight reflects off of the lake. I've always hated posting pictures of myself online, so my social media pages were typically just taken up by landscape photos, and the lake was a huge subject for me. I thought I wanted to be a professional photographer growing up, and I took basically any photography course that I could find at high school. But for a small town school photography department, they were definitely limited in the availability of equipment that wasn't twenty years old.
 
 I eventually moved on to music as my main hobby- I mean, I didn't really think I was ever gonna do anything actually important with music, but I looked up basically any guitar lesson video I could find, and I've kinda kept with it ever since. Plus I got the benefit of being the annoying asshole with a guitar at any campfire or social event whenever I wanted. And I'd be lying if I said it didn't impress Ty back then, along with Liam now.
 
@@ -209,7 +209,7 @@ A few more moments pass as I drink my coffee, waiting for Liam. It tastes nowher
 
 “It might get cooler by the water, I wouldn't rule out a jacket so fast,” I said, trying to sound like I knew what I was talking about.
 
-Liam quickens his pace, trying to walk next to me. We stop for a moment when we reach the road, making sure we don't get run over by some truck driver going thirty over the speed limit. The wind seems to pick up significantly here, ruffling my jacket sporadically. Standing at the entrance of the pathway, I can tell it's a bit of a bumpy walk down to the spot. 
+Liam quickens his pace, trying to walk next to me. We stop for a moment when we reach the road, making sure we don't get run over by some truck driver going thirty over the speed limit. The wind seems to pick up significantly here, ruffling my jacket sporadically. Standing at the entrance of the pathway, I can tell it's a bit of a bumpy walk down to the spot.
 
 I grab Liam's hand, leading him behind me down the small path. The ground is fairly uneven, and I almost trip a few times, trying my hardest not to take Liam down with me. I can see a bit of the water through the trees, and it doesn't look like the path goes on for long. There isn't much of any ice on the path, but the dirt is somewhat wet.
 
@@ -291,9 +291,9 @@ I groaned, dramatically, “I didn't think she'd get back until tonight!” I qu
 
 “Hurry back!” he laughed, probably at how I locked the door of one of the most remote cabins within a fifty mile radius. Locking my door had become second nature at university anyway when someone broke into Eric's and my dorm room, stole stuff, including my TV. It happened early on in my first year, so I'm over it, but I still kept the habit of locking the door. Besides, Eric had his own key, so it was never a problem.
 
-Walking back into the forest brought the noticeable lack of noise to the forefront of my mind. All I could hear once again was the crunch of the leaves and ice underneath my shoes along with the occasional car driving down the highway. It's noticeably darker from the trees blocking any sunlight from reaching the forest floor. 
+Walking back into the forest brought the noticeable lack of noise to the forefront of my mind. All I could hear once again was the crunch of the leaves and ice underneath my shoes along with the occasional car driving down the highway. It's noticeably darker from the trees blocking any sunlight from reaching the forest floor.
 
-When I make it to the highway, I am greeted by fog, and lots of it. There's no way this much fog showed up here while Liam and I were down by the lake. Although, fog wasn't exactly uncommon around here, especially at this elevation near a mountain range. I start heading up the driveway, trying to see if I can spot Shae at the door. As the cabin comes into view, the only car I see out front is my own, and Shae doesn't appear to be outside. Maybe she found a way in? 
+When I make it to the highway, I am greeted by fog, and lots of it. There's no way this much fog showed up here while Liam and I were down by the lake. Although, fog wasn't exactly uncommon around here, especially at this elevation near a mountain range. I start heading up the driveway, trying to see if I can spot Shae at the door. As the cabin comes into view, the only car I see out front is my own, and Shae doesn't appear to be outside. Maybe she found a way in?
 
 I step up the stairs onto the porch, the wood creaking under me. The whistle of the wind is high pitched, swerving throughout the nearby trees, rustling the leaves. I try the front door, seeing if Shae unlocked it, but it seems to be locked still. I grab the keys out of my pocket and insert them, unlocking the door.
 

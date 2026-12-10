@@ -19,7 +19,7 @@ layout: null
     <entry>
         <title>{{ post.title | xml_escape }}</title>
         <link href="{{ post.url | absolute_url }}" />
-        <updated>{{ post.last_updated | default: post.date | default: site.time | date_to_xmlschema }}</updated>
+        <updated>{{ post.last_modified_at | default: post.date | default: site.time | date_to_xmlschema }}</updated>
         <id>{{ post.url | absolute_url }}</id>
         <content type="html">{{ post.content | xml_escape }}</content>
     </entry>
