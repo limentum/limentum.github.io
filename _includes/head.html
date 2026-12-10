@@ -60,11 +60,12 @@
 	}
 </script>
 <script src="{{ '/assets/js/script.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-{%- if page.collection == 'vestige' -%}
-<link rel="alternate" type="application/atom+xml" title="Limentum - Vestige"
-	href="{{ '/feeds/vestige.xml' | absolute_url }}">
-<link rel="alternate" type="application/rss+xml" title="Limentum - Vestige"
-	href="{{ '/feeds/vestige.rss.xml' | absolute_url }}">
+{%- if page.collection -%}
+{%- assign collection_feed = site.pages | where: "feed_collection", page.collection | first -%}
+{%- if collection_feed -%}
+<link rel="alternate" type="application/atom+xml" title="{{ collection_feed.title | xml_escape }}"
+	href="{{ collection_feed.url | absolute_url }}">
+{%- endif -%}
 {%- endif -%}
 <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/images/logo192.png' | relative_url }}">
