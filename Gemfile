@@ -16,7 +16,9 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag", "~> 2.8"
 end
 
-gem "base64", "~> 0.2.0" # Required by jekyll-minifier
+gem "base64", "~> 0.2.0" # Required by Ruby 3.4+
+gem "csv" # Required by Jekyll 4.3.x on Ruby 3.4+
+gem "bigdecimal" # Required by Liquid 4.0.x on Ruby 3.4+
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.

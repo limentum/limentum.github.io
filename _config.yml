@@ -20,10 +20,13 @@
 
 title: Limentum Projects
 email: contact@limentum.com
+author: "Owen Farmer"
 description: A collection of projects by Limentum.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://projects.limentum.com" # the base hostname & protocol for your site, e.g. http://example.com
 website: "https://limentum.com"
+logo: "/assets/images/logo512.png"
+
 collections:
   vestige:
     output: true
@@ -31,7 +34,6 @@ collections:
 
 plugins:
   - jekyll-seo-tag
-  - base64
 
 kramdown:
   input: GFM
@@ -41,15 +43,21 @@ kramdown:
   toc_levels: 1..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
 
-jekyll-seo-tag:
-  robots: "index, follow"
-  title_separator: "-"
-  title: "Limentum Projects"
-  description: "A collection of projects by Limentum."
-  image: "/assets/images/logo512.png"
-  canonical_url: "https://projects.limentum.com"
+sass:
+  style: compressed
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/images/logo512.png"
 
 exclude:
   - readme.md
   - CNAME
-  - /_drafts
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - vendor
+  - .frontmatter
+  - _drafts
