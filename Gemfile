@@ -14,6 +14,7 @@ gem "jekyll", "~> 4.3.3"
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-sitemap", "~> 1.4"
 end
 
 gem "base64", "~> 0.2.0" # Required by Ruby 3.4+
