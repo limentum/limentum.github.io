@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Limentum Projects
+description: "The one-stop-shop for all of my works and active projects."
 is_index: true
 ---
 ## Welcome to my page!
@@ -14,7 +15,7 @@ Check out my latest single on Bandcamp![^1] From the full album "Vestige" coming
 [^1]: also available on your favourite streaming platform.
 
 <aside class="bandcamp-wrap">
-    <iframe id="bandcampPlayer" title="Bandcamp audio player for Vestige by Limentum" src="https://bandcamp.com/EmbeddedPlayer/album=27578427/size=large/bgcol=333333/linkcol=4ec5ec/artwork=small/transparent=true/">
+    <iframe id="bandcampPlayer" loading="lazy" title="Bandcamp audio player for Vestige by Limentum" src="https://bandcamp.com/EmbeddedPlayer/album=27578427/size=large/bgcol=333333/linkcol=4ec5ec/artwork=small/transparent=true/">
         <a href="https://limentum.bandcamp.com/album/vestige">Vestige by Limentum</a>
     </iframe>
 </aside>
