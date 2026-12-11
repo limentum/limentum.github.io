@@ -1,5 +1,6 @@
 <header id="siteHeader" role="banner">
     <a href="#bodyHome" class="skip-link">Skip to main content</a>
+    <div class="menu-backdrop" aria-hidden="true"></div>
     <div class="header-inner">
         <div id="siteInfo">
             <picture id="logo">
@@ -7,13 +8,12 @@
             </picture>
             <a href="/" id="homeLink"><h1>Limentum</h1></a>
         </div>
-        <input type="checkbox" id="menu-toggle" aria-hidden="true">
         <nav id="headerNav" aria-label="Header navigation">
             <ul id="headerNavList">
                 <li><a href="/" {% if page.url == "/" %}id="currentPage" aria-current="page"{% endif %}>home</a></li>
                 <li><a href="/vestige/" {% if page.url contains "/vestige/" %}id="currentPage" aria-current="page"{% endif %}>vestige</a></li>
                 <li><a href="/obfuscation/" {% if page.url contains "/obfuscation/" %}id="currentPage" aria-current="page"{% endif %}>obfuscation</a></li>
-                <li><a href="https://limentum.com" rel="noopener noreferrer">limentum.com</a></li>
+                <li class="nav-section-start"><a href="https://limentum.com" rel="noopener noreferrer">limentum.com</a></li>
                 <li><a href="https://linktr.ee/limentum" rel="noopener noreferrer">social links</a></li>
             </ul>
         </nav>
@@ -34,11 +34,11 @@
                     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                 </svg>
             </button>
-            <label for="menu-toggle" class="hamburger-menu" role="button" tabindex="0" aria-controls="headerNavList" aria-expanded="false" aria-label="Open navigation menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </label>
+            <button id="menuToggle" type="button" class="hamburger-menu" aria-controls="headerNav" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
         </div>
     </div>
 </header>

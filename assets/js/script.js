@@ -12,8 +12,9 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('DOMContentLoaded', function() {
 	const root = document.documentElement;
 	const logo = document.getElementById('logo');
-	const menuToggle = document.getElementById('menu-toggle');
-	const hamburgerMenu = document.querySelector('.hamburger-menu');
+	const siteHeader = document.getElementById('siteHeader');
+	const menuToggle = document.getElementById('menuToggle');
+	const menuBackdrop = document.querySelector('.menu-backdrop');
 	const headerNav = document.getElementById('headerNav');
 	const themeToggle = document.getElementById('themeToggle');
 
@@ -26,45 +27,42 @@ document.addEventListener('DOMContentLoaded', function() {
 		});
 	}
 
-	function syncMenuState() {
-		if (!menuToggle || !hamburgerMenu) return;
-		const isMobile = window.innerWidth <= 820;
-		hamburgerMenu.setAttribute('aria-hidden', isMobile ? 'false' : 'true');
-		if (!isMobile && menuToggle.checked) {
-			menuToggle.checked = false;
-		}
-		hamburgerMenu.setAttribute('aria-expanded', menuToggle.checked ? 'true' : 'false');
+	function setMenuOpen(isOpen) {
+		if (!siteHeader || !menuToggle) return;
+		siteHeader.classList.toggle('menu-open', isOpen);
+		menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+		menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
 	}
 
-	if (menuToggle && hamburgerMenu) {
-		syncMenuState();
-		window.addEventListener('resize', syncMenuState);
-
-		menuToggle.addEventListener('change', function() {
-			hamburgerMenu.setAttribute('aria-expanded', this.checked ? 'true' : 'false');
+	if (siteHeader && menuToggle) {
+		menuToggle.addEventListener('click', function() {
+			setMenuOpen(!siteHeader.classList.contains('menu-open'));
 		});
 
-		hamburgerMenu.addEventListener('keydown', function(e) {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				menuToggle.checked = !menuToggle.checked;
-				menuToggle.dispatchEvent(new Event('change'));
+		if (menuBackdrop) {
+			menuBackdrop.addEventListener('click', function() {
+				setMenuOpen(false);
+			});
+		}
+
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape' && siteHeader.classList.contains('menu-open')) {
+				setMenuOpen(false);
+				menuToggle.focus();
 			}
 		});
 
-		document.addEventListener('keydown', function(e) {
-			if (e.key === 'Escape' && menuToggle.checked) {
-				menuToggle.checked = false;
-				menuToggle.dispatchEvent(new Event('change'));
+		window.addEventListener('resize', function() {
+			if (window.innerWidth > 820 && siteHeader.classList.contains('menu-open')) {
+				setMenuOpen(false);
 			}
 		});
 
 		if (headerNav) {
 			headerNav.querySelectorAll('a').forEach(function(link) {
 				link.addEventListener('click', function() {
-					if (menuToggle.checked) {
-						menuToggle.checked = false;
-						menuToggle.dispatchEvent(new Event('change'));
+					if (siteHeader.classList.contains('menu-open')) {
+						setMenuOpen(false);
 					}
 				});
 			});
