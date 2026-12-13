@@ -3,24 +3,12 @@ permalink: /404.html
 layout: default
 title: 404 - Page Not Found
 ---
-<style>
-	.not-found-container {
-		margin: 2rem auto;
-		max-width: 560px;
-		text-align: center;
-	}
-	.error-code {
-		margin: 1rem 0;
-		font-size: clamp(3.5rem, 8vw, 5rem);
-		line-height: 1;
-		letter-spacing: -0.04em;
-		color: var(--primary-color);
-	}
-</style>
-
-<div class="not-found-container">
+<div class="status-container not-found-container">
 	<h1 class="error-code">404</h1>
-
 	<p><strong>Page not found :(</strong></p>
 	<p>The requested page could not be found.</p>
+	<div class="status-actions">
+		<a href="{{ '/' | relative_url }}">Back to Home</a>
+		<a href="{{ '/vestige/' | relative_url }}">Read Vestige</a>
+	</div>
 </div>

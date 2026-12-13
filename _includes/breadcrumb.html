@@ -1,0 +1,59 @@
+{%- if page.collection == 'vestige' or page.url == '/obfuscation/' -%}
+<nav aria-label="breadcrumb" id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        {%- if page.collection == 'vestige' -%}
+            {%- if page.is_index -%}
+        <li aria-current="page">Vestige</li>
+            {%- else -%}
+        <li><a href="{{ '/vestige/' | relative_url }}">Vestige</a></li>
+        <li aria-current="page">Chapter {{ page.chapter }}: {{ page.title }}</li>
+            {%- endif -%}
+        {%- elsif page.url == '/obfuscation/' -%}
+        <li aria-current="page">obfuscation</li>
+        {%- endif -%}
+    </ul>
+</nav>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": {{ '/' | absolute_url | jsonify }}
+        }
+        {%- if page.collection == 'vestige' -%},
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Vestige",
+            "item": {{ '/vestige/' | absolute_url | jsonify }}
+        }
+            {%- unless page.is_index -%}
+                {%- if page.chapter -%}
+                    {%- assign crumb_name = "Chapter " | append: page.chapter | append: ": " | append: page.title -%}
+                {%- else -%}
+                    {%- assign crumb_name = page.title -%}
+                {%- endif -%},
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ crumb_name | jsonify }},
+            "item": {{ page.url | absolute_url | jsonify }}
+        }
+            {%- endunless -%}
+        {%- elsif page.url == '/obfuscation/' -%},
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "obfuscation",
+            "item": {{ '/obfuscation/' | absolute_url | jsonify }}
+        }
+        {%- endif -%}
+    ]
+}
+</script>
+{%- endif -%}
