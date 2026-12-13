@@ -69,24 +69,65 @@ document.addEventListener('DOMContentLoaded', function() {
 		}
 	}
 
+	function getSavedTheme() {
+		try {
+			return localStorage.getItem('theme');
+		} catch (e) {
+			return null;
+		}
+	}
+
+	function saveTheme(theme) {
+		try {
+			localStorage.setItem('theme', theme);
+		} catch (e) {}
+	}
+
 	function syncThemeButton(isLight) {
 		if (!themeToggle) return;
 		themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
 		themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
 	}
 
-	const savedTheme = localStorage.getItem('theme');
-	if (savedTheme === 'light') {
-		root.classList.add('light-mode');
-	}
 	syncThemeButton(root.classList.contains('light-mode'));
 
 	if (themeToggle) {
 		themeToggle.addEventListener('click', function(event) {
 			event.preventDefault();
 			const isLight = root.classList.toggle('light-mode');
-			localStorage.setItem('theme', isLight ? 'light' : 'dark');
+			saveTheme(isLight ? 'light' : 'dark');
 			syncThemeButton(isLight);
 		});
 	}
+
+	if (window.matchMedia) {
+		const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+		colorSchemeQuery.addEventListener('change', function(event) {
+			if (getSavedTheme()) return;
+			root.classList.toggle('light-mode', event.matches);
+			syncThemeButton(event.matches);
+		});
+	}
+
+	document.querySelectorAll('.bandcamp-load-btn').forEach(function(button) {
+		button.addEventListener('click', function() {
+			const src = button.getAttribute('data-embed-src');
+			const title = button.getAttribute('data-embed-title') || 'Bandcamp audio player';
+			const wrap = button.closest('.bandcamp-wrap');
+			if (!src || !wrap) return;
+
+			const iframe = document.createElement('iframe');
+			iframe.id = 'bandcampPlayer';
+			iframe.title = title;
+			iframe.src = src;
+			iframe.allow = 'autoplay';
+
+			const fallback = document.createElement('a');
+			fallback.href = 'https://limentum.bandcamp.com/album/vestige';
+			fallback.textContent = 'Vestige by Limentum';
+			iframe.appendChild(fallback);
+
+			wrap.replaceChildren(iframe);
+		});
+	});
 });
