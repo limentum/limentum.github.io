@@ -1,5 +1,14 @@
 ---
 ---
+@font-face {
+    font-family: 'Reenie Beanie';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/reenie-beanie-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 a:link {
     color: var(--link-color);
 }
@@ -13,12 +22,12 @@ a:hover {
     display: none;
 }
 
-.post > h2 > a {
+.post > h1 > a {
     color: var(--text-color);
     text-decoration: none;
 }
 
-.post > h2 > a:hover {
+.post > h1 > a:hover {
     text-decoration: underline;
     color: var(--primary-color);
 }
@@ -95,13 +104,19 @@ nav#chapterNav ul li {
     flex: 0 1 auto;
 }
 
+nav#chapterNav ul li#next {
+    margin-left: auto;
+}
+
 nav#chapterNav ul li a {
     display: inline-flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     font-size: 0.95rem;
     font-weight: 500;
-    padding: 0.6rem 1.25rem;
+    padding: 0.65rem 1.15rem;
     border: 1.5px solid var(--border-color);
     border-radius: 6px;
     text-decoration: none;
@@ -109,10 +124,54 @@ nav#chapterNav ul li a {
     background-color: var(--surface-color);
 }
 
+nav#chapterNav ul li#next a {
+    align-items: flex-end;
+    text-align: right;
+}
+
+nav#chapterNav .chapter-nav-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+nav#chapterNav .chapter-nav-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
 nav#chapterNav ul li a:is(:hover, :focus-visible, :active) {
     color: var(--bg-color);
     background-color: var(--text-color);
     border-color: var(--text-color);
+}
+
+nav#chapterNav ul li a:is(:hover, :focus-visible, :active) .chapter-nav-label {
+    color: var(--bg-color);
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    nav#chapterNav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav#chapterNav ul li#next {
+        margin-left: 0;
+    }
+
+    nav#chapterNav ul li a {
+        width: 100%;
+    }
+
+    nav#chapterNav ul li#next a {
+        align-items: flex-start;
+        text-align: left;
+    }
 }
 
 #tableOfContents {

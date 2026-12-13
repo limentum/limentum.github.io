@@ -4,15 +4,19 @@ layout: null
 // Define the name of the current cache
 var APP_PREFIX = 'LmntnPrjcts_';
 var VERSION = '{{ site.time | date: "%Y%m%d%H%M%S" }}';
-var ASSET_V = '{{ site.time | date: "%s" }}';
 var SITE_CACHE = APP_PREFIX + VERSION;
 {%- assign vestige_chapters = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" %}
 var URLS = [
   '/',
   '/vestige/',
-  '/assets/css/style.css?v=' + ASSET_V,
-  '/assets/css/chapter.css?v=' + ASSET_V,
-  '/assets/js/script.js?v=' + ASSET_V,
+  '/obfuscation/',
+  '/offline.html',
+  '/assets/css/style.css?v={{ "/assets/css/style.css" | asset_hash }}',
+  '/assets/css/chapter.css?v={{ "/assets/css/chapter.css" | asset_hash }}',
+  '/assets/js/script.js?v={{ "/assets/js/script.js" | asset_hash }}',
+  '/assets/fonts/roboto-latin.woff2',
+  '/assets/fonts/reenie-beanie-400-latin.woff2',
+  '/assets/images/logo84.webp',
   '/assets/images/logo128.png',
   '/assets/images/favicon.ico'{% for post in vestige_chapters %},
   '{{ post.url }}'{% endfor %}
@@ -47,7 +51,9 @@ self.addEventListener('fetch', function(event) {
           return networkResponse;
         })
         .catch(function() {
-          return caches.match(event.request);
+          return caches.match(event.request).then(function(cached) {
+            return cached || caches.match('/offline.html');
+          });
         })
     );
     return;
