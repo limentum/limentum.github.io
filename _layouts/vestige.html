@@ -1,21 +1,9 @@
 ---
 layout: default
 ---
-{%- if page.collection == 'vestige' -%}
-{%- unless page.is_index -%}
-<nav aria-label="breadcrumb" id="breadcrumb">
-    <ul class="breadcrumb">
-        <li><a href="{{ '/' | relative_url }}">Home</a></li>
-        <li><a href="/vestige/">Vestige</a></li>
-        {%- if page.is_index != true -%}
-        <li aria-current="page">Chapter {{ page.chapter }}: {{ page.title }}</li>
-        {%- endif -%}
-    </ul>
- </nav>
-{%- endunless -%}
-{%- endif -%}
+{%- include breadcrumb.html -%}
 <article class="post">
-    <h2><a href="{{ page.url }}">{{ page.title }}</a></h2>
+    <h1><a href="{{ page.url | relative_url }}">{{ page.title }}</a></h1>
     {{ content }}
 </article>
 <hr>
@@ -27,14 +15,14 @@ layout: default
         {%- unless forloop.first -%}
         {%- assign previous_index = forloop.index0 | minus: 1 -%}
         {%- assign previous_post = sorted_vestige[previous_index] -%}
-        <li id="previous"><a href="{{ previous_post.url | relative_url }}">Previous</a></li>
+        <li id="previous"><a href="{{ previous_post.url | relative_url }}" rel="prev"><span class="chapter-nav-label">&larr; Previous</span><span class="chapter-nav-title">Ch. {{ previous_post.chapter }}: {{ previous_post.title }}</span></a></li>
         {%- endunless -%}
         {%- unless forloop.last -%}
         {%- assign next_index = forloop.index0 | plus: 1 -%}
         {%- assign next_post = sorted_vestige[next_index] -%}
-        <li id="next"><a href="{{ next_post.url | relative_url }}">Next</a></li>
+        <li id="next"><a href="{{ next_post.url | relative_url }}" rel="next"><span class="chapter-nav-label">Next &rarr;</span><span class="chapter-nav-title">Ch. {{ next_post.chapter }}: {{ next_post.title }}</span></a></li>
         {%- endunless -%}
         {%- endif -%}
         {%- endfor -%}
-  </ul>
+    </ul>
 </nav>
