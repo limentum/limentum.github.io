@@ -21,6 +21,7 @@
 title: Limentum Projects
 email: contact@limentum.com
 author: "Owen Farmer"
+lang: en_CA
 description: A collection of projects by Limentum.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://projects.limentum.com" # the base hostname & protocol for your site, e.g. http://example.com
@@ -46,6 +47,7 @@ kramdown:
 
 sass:
   style: compressed
+  sourcemap: never
 
 defaults:
   - scope:
