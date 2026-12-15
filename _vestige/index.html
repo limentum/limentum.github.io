@@ -11,6 +11,16 @@ last_modified_at: 2024-05-04
 <small id="useless" aria-hidden="true">a vestige of the puzzle, a fragment of the whole. each unique, imperfect,
 	imperatively connected.</small>
 <h1 class="page-title">Vestige</h1>
+<aside id="continueReading" class="continue-reading" aria-label="Continue reading" hidden>
+	<div class="continue-reading-info">
+		<span class="continue-reading-label">Continue where you left off</span>
+		<span class="continue-reading-chapter" id="continueReadingChapter"></span>
+	</div>
+	<div class="continue-reading-actions">
+		<a id="continueReadingLink" class="continue-reading-btn" href="#">Continue reading &rarr;</a>
+		<button id="clearContinueReading" class="continue-reading-clear" type="button" aria-label="Clear saved reading progress" title="Clear saved progress">&times;</button>
+	</div>
+</aside>
 <nav class="post" id="tableOfContents" aria-label="Vestige chapter navigation">
 	<table>
 		<caption>Table of Contents</caption>
@@ -24,7 +34,7 @@ last_modified_at: 2024-05-04
 			{%- assign sorted_vestige = site.vestige | sort: 'chapter' -%}
 			{%- for post in sorted_vestige -%}
 			{%- unless post.is_index -%}
-			<tr>
+			<tr data-vestige-chapter="{{ post.chapter | escape }}" data-vestige-title="{{ post.title | escape }}">
 				<td>{{ post.chapter }}</td>
 				<td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
 			</tr>

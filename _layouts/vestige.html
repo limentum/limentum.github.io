@@ -2,8 +2,15 @@
 layout: default
 ---
 {%- include breadcrumb.html -%}
-<article class="post">
+<article class="post"
+    data-vestige-url="{{ page.url | relative_url }}"
+    data-vestige-chapter="{{ page.chapter | escape }}"
+    data-vestige-title="{{ page.title | escape }}">
     <h1><a href="{{ page.url | relative_url }}">{{ page.title }}</a></h1>
+    <div class="chapter-meta">
+        {%- if page.chapter -%}<span>Chapter {{ page.chapter }}</span><span aria-hidden="true">&middot;</span>{%- endif -%}
+        <span class="reading-time">{%- include reading-time.html content=content -%}</span>
+    </div>
     {{ content }}
 </article>
 <hr>

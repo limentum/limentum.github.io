@@ -130,4 +130,127 @@ document.addEventListener('DOMContentLoaded', function() {
 			wrap.replaceChildren(iframe);
 		});
 	});
+
+	const VESTIGE_STORAGE_KEY = 'vestige:lastRead';
+
+	function normalizePath(href) {
+		if (!href || typeof href !== 'string') return '';
+		try {
+			const pathname = new URL(href, window.location.origin).pathname;
+			return pathname.replace(/\/+$/, '') || '/';
+		} catch (e) {
+			return '';
+		}
+	}
+
+	function getVestigeLastRead() {
+		try {
+			const raw = localStorage.getItem(VESTIGE_STORAGE_KEY);
+			if (!raw) return null;
+			const parsed = JSON.parse(raw);
+			return parsed && typeof parsed === 'object' ? parsed : null;
+		} catch (e) {
+			return null;
+		}
+	}
+
+	function saveVestigeLastRead(data) {
+		try {
+			localStorage.setItem(VESTIGE_STORAGE_KEY, JSON.stringify(data));
+		} catch (e) {}
+	}
+
+	function clearVestigeLastRead() {
+		try {
+			localStorage.removeItem(VESTIGE_STORAGE_KEY);
+		} catch (e) {}
+	}
+
+	const vestigeArticle = document.querySelector('article[data-vestige-url]');
+	if (vestigeArticle) {
+		const url = vestigeArticle.getAttribute('data-vestige-url');
+		if (url) {
+			saveVestigeLastRead({
+				url: url,
+				chapter: vestigeArticle.getAttribute('data-vestige-chapter') || '',
+				title: vestigeArticle.getAttribute('data-vestige-title') || '',
+				updatedAt: Date.now()
+			});
+		}
+	}
+
+	const continueBanner = document.getElementById('continueReading');
+	const continueChapter = document.getElementById('continueReadingChapter');
+	const continueLink = document.getElementById('continueReadingLink');
+	const clearContinueBtn = document.getElementById('clearContinueReading');
+	const tocNav = document.getElementById('tableOfContents');
+
+	function renderContinueReading() {
+		if (!continueBanner || !continueChapter || !continueLink || !tocNav) return;
+
+		tocNav.querySelectorAll('tbody tr.is-last-read').forEach(function(row) {
+			row.classList.remove('is-last-read');
+		});
+		tocNav.querySelectorAll('.toc-last-read-badge').forEach(function(badge) {
+			badge.remove();
+		});
+
+		const saved = getVestigeLastRead();
+		if (!saved || typeof saved.url !== 'string') {
+			continueBanner.hidden = true;
+			return;
+		}
+
+		const savedPath = normalizePath(saved.url);
+		if (!savedPath) {
+			continueBanner.hidden = true;
+			return;
+		}
+
+		let matchedRow = null;
+		let matchedLink = null;
+		tocNav.querySelectorAll('tbody tr').forEach(function(row) {
+			if (matchedRow) return;
+			const link = row.querySelector('a[href]');
+			if (!link) return;
+			if (normalizePath(link.getAttribute('href')) === savedPath) {
+				matchedRow = row;
+				matchedLink = link;
+			}
+		});
+
+		if (!matchedRow || !matchedLink) {
+			continueBanner.hidden = true;
+			return;
+		}
+
+		const chapterNum = (matchedRow.dataset.vestigeChapter || '').trim();
+		const chapterTitle = (matchedRow.dataset.vestigeTitle || matchedLink.textContent || '').trim();
+		continueChapter.textContent = chapterNum ? 'Ch. ' + chapterNum + ': ' + chapterTitle : chapterTitle;
+		continueLink.setAttribute('href', matchedLink.getAttribute('href'));
+
+		matchedRow.classList.add('is-last-read');
+		const badge = document.createElement('span');
+		badge.className = 'toc-last-read-badge';
+		badge.textContent = 'Last read';
+		matchedLink.appendChild(badge);
+
+		continueBanner.hidden = false;
+	}
+
+	if (continueBanner && continueChapter && continueLink && tocNav) {
+		if (clearContinueBtn) {
+			clearContinueBtn.addEventListener('click', function() {
+				clearVestigeLastRead();
+				renderContinueReading();
+			});
+		}
+
+		renderContinueReading();
+		window.addEventListener('pageshow', function(event) {
+			if (event.persisted) {
+				renderContinueReading();
+			}
+		});
+	}
 });
