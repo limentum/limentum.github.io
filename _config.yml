@@ -20,13 +20,23 @@
 
 title: Limentum Projects
 email: contact@limentum.com
-author: "Owen Farmer"
+author:
+  name: "Owen Farmer"
+  url: "https://limentum.com"
 lang: en_CA
 description: A collection of projects by Limentum.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://projects.limentum.com" # the base hostname & protocol for your site, e.g. http://example.com
 website: "https://limentum.com"
 logo: "/assets/images/logo512.png"
+social:
+  name: Limentum
+  links:
+    - https://limentum.com
+    - https://mastodon.social/@limentum
+    - https://bsky.app/profile/limentum.com
+    - https://limentum.bandcamp.com
+    - https://linktr.ee/limentum
 timezone: "America/Edmonton"
 
 collections:

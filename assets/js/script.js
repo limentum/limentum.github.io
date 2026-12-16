@@ -10,21 +10,11 @@ if ('serviceWorker' in navigator) {
 
 document.addEventListener('DOMContentLoaded', function() {
 	const root = document.documentElement;
-	const logo = document.getElementById('logo');
 	const siteHeader = document.getElementById('siteHeader');
 	const menuToggle = document.getElementById('menuToggle');
 	const menuBackdrop = document.querySelector('.menu-backdrop');
 	const headerNav = document.getElementById('headerNav');
 	const themeToggle = document.getElementById('themeToggle');
-
-	if (logo) {
-		logo.addEventListener('contextmenu', function(e) {
-			e.preventDefault();
-		});
-		logo.addEventListener('dragstart', function(e) {
-			e.preventDefault();
-		});
-	}
 
 	function setMenuOpen(isOpen) {
 		if (!siteHeader || !menuToggle) return;
@@ -116,15 +106,19 @@ document.addEventListener('DOMContentLoaded', function() {
 			if (!src || !wrap) return;
 
 			const iframe = document.createElement('iframe');
-			iframe.id = 'bandcampPlayer';
+			iframe.className = 'bandcamp-player';
 			iframe.title = title;
 			iframe.src = src;
 			iframe.allow = 'autoplay';
 
-			const fallback = document.createElement('a');
-			fallback.href = 'https://limentum.bandcamp.com/album/vestige';
-			fallback.textContent = 'Vestige by Limentum';
-			iframe.appendChild(fallback);
+			const fallbackLink = wrap.querySelector('.bandcamp-fallback-link');
+			const fallbackHref = button.getAttribute('data-fallback-url') || (fallbackLink && fallbackLink.getAttribute('href'));
+			if (fallbackHref) {
+				const fallback = document.createElement('a');
+				fallback.href = fallbackHref;
+				fallback.textContent = title;
+				iframe.appendChild(fallback);
+			}
 
 			wrap.replaceChildren(iframe);
 		});

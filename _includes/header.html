@@ -1,19 +1,19 @@
-<header id="siteHeader" role="banner">
+<header id="siteHeader">
     <a href="#bodyHome" class="skip-link">Skip to main content</a>
     <div class="menu-backdrop" aria-hidden="true"></div>
     <div class="header-inner">
         <div id="siteInfo">
             <picture id="logo">
                 <source srcset="{{ '/assets/images/logo84.webp' | relative_url }}" type="image/webp">
-                <img alt="Decorative glitchy digital logo" src="{{ '/assets/images/logo128.png' | relative_url }}" width="42" height="42" decoding="async">
+                <img alt="" src="{{ '/assets/images/logo128.png' | relative_url }}" width="42" height="42" decoding="async">
             </picture>
-            <a href="/" id="homeLink"><span class="site-title">Limentum</span></a>
+            <a href="{{ '/' | relative_url }}" id="homeLink"><span class="site-title">Limentum</span></a>
         </div>
         <nav id="headerNav" aria-label="Header navigation">
             <ul id="headerNavList">
-                <li><a href="/" {% if page.url == "/" %}id="currentPage" aria-current="page"{% endif %}>home</a></li>
-                <li><a href="/vestige/" {% if page.url contains "/vestige/" %}id="currentPage" aria-current="page"{% endif %}>vestige</a></li>
-                <li><a href="/obfuscation/" {% if page.url contains "/obfuscation/" %}id="currentPage" aria-current="page"{% endif %}>obfuscation</a></li>
+                <li><a href="{{ '/' | relative_url }}" {% if page.url == "/" %}id="currentPage" aria-current="page"{% endif %}>home</a></li>
+                <li><a href="{{ '/vestige/' | relative_url }}" {% if page.url contains "/vestige/" %}id="currentPage" aria-current="page"{% endif %}>vestige</a></li>
+                <li><a href="{{ '/obfuscation/' | relative_url }}" {% if page.url contains "/obfuscation/" %}id="currentPage" aria-current="page"{% endif %}>obfuscation</a></li>
                 <li class="nav-section-start"><a href="https://limentum.com">limentum.com</a></li>
                 <li><a href="https://linktr.ee/limentum">social links</a></li>
             </ul>

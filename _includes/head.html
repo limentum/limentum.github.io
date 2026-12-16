@@ -38,13 +38,17 @@
 {%- endfor -%}
 {%- endunless -%}
 {%- endif -%}
+{%- assign feed_pages = site.pages | where_exp: "item", "item.feed_collection" -%}
 {%- if page.collection -%}
-{%- assign collection_feed = site.pages | where: "feed_collection", page.collection | first -%}
-{%- if collection_feed -%}
-<link rel="alternate" type="application/atom+xml" title="{{ collection_feed.title | xml_escape }}"
-	href="{{ collection_feed.url | absolute_url }}">
+{%- assign collection_feeds = feed_pages | where: "feed_collection", page.collection -%}
+{%- if collection_feeds.size > 0 -%}
+{%- assign feed_pages = collection_feeds -%}
 {%- endif -%}
 {%- endif -%}
+{%- for feed_page in feed_pages -%}
+<link rel="alternate" type="application/atom+xml" title="{{ feed_page.title | xml_escape }}"
+	href="{{ feed_page.url | absolute_url }}">
+{%- endfor -%}
 <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/images/logo192.png' | relative_url }}">
 <link rel="me" href="https://mastodon.social/@limentum">
