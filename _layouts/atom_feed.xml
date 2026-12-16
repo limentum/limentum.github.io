@@ -27,8 +27,13 @@
 	<link href="{{ feed_link | absolute_url }}" rel="alternate" type="text/html" />
 	<updated>{{ latest_date | date_to_xmlschema }}</updated>
 	<id>{{ page.url | absolute_url }}</id>
+	{%- assign feed_author_name = page.author.name | default: page.author | default: site.author.name | default: site.author | default: 'Owen Farmer' -%}
+	{%- assign feed_author_url = page.author.url | default: site.author.url -%}
 	<author>
-		<name>{{ page.author | default: site.author | default: 'Owen Farmer' | xml_escape }}</name>
+		<name>{{ feed_author_name | xml_escape }}</name>
+		{%- if feed_author_url %}
+		<uri>{{ feed_author_url | xml_escape }}</uri>
+		{%- endif %}
 	</author>
 	{%- for post in sorted_items %}
 	<entry>

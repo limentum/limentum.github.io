@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="{{ site.lang | default: 'en-CA' | replace: '_', '-' }}">
 <head>
 	{%- include head.html -%}
 </head>
 <body>
 	{%- include header.html -%}
-	<main role="main" id="bodyHome">
+	<main id="bodyHome">
     	{{ content }}
 	</main>
 	{%- include footer.html -%}
