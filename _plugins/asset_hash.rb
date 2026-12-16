@@ -24,6 +24,11 @@ module Jekyll
         site.time.to_i.to_s
       end
     end
+
+    # Returns a 12-character SHA-256 hash of a string for deterministic cache versioning.
+    def content_hash(input)
+      Digest::SHA256.hexdigest(input.to_s)[0, 12]
+    end
   end
 end
 
