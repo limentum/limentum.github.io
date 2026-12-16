@@ -27,7 +27,7 @@ Check out my latest single on Bandcamp![^1] From the full album "Vestige" coming
                 </svg>
                 <span>Load Bandcamp Player</span>
             </button>
-            <a class="bandcamp-fallback-link" href="https://limentum.bandcamp.com/album/vestige" rel="noopener noreferrer">Listen on Bandcamp</a>
+            <a class="bandcamp-fallback-link" href="https://limentum.bandcamp.com/album/vestige">Listen on Bandcamp</a>
         </div>
     </div>
 </aside>

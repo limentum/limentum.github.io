@@ -27,6 +27,7 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://projects.limentum.com" # the base hostname & protocol for your site, e.g. http://example.com
 website: "https://limentum.com"
 logo: "/assets/images/logo512.png"
+timezone: "America/Edmonton"
 
 collections:
   vestige:
@@ -54,6 +55,11 @@ defaults:
       path: ""
     values:
       image: "/assets/images/logo512.png"
+  - scope:
+      path: ""
+      type: vestige
+    values:
+      layout: vestige
 
 exclude:
   - readme.md

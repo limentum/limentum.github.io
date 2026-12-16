@@ -1,12 +1,11 @@
 ---
-layout: vestige
 title: As If You Know the Story
 chapter: 2
 date: 2017-03-12
 last_modified_at: 2024-04-10
 ---
-<small id="useless" aria-label="The End of the World by Sylvia Dee" aria-hidden="true">why does the sun go on shining? Why does the sea rush to shore? Don't they know it's the end of the world? 'Cause you don't love me anymore.</small>
-<figure markdown="1" aria-label="Age of Adz by Sufjan Stevens">
+<small id="useless" data-credit="The End of the World by Sylvia Dee" aria-hidden="true">why does the sun go on shining? Why does the sea rush to shore? Don't they know it's the end of the world? 'Cause you don't love me anymore.</small>
+<figure markdown="1">
 Well I have known you
 
 for just a little while.
@@ -24,6 +23,7 @@ But I'm a watcher,
 I see it watch her,
 
 it's in your afterlife.
+<figcaption><cite>Age of Adz</cite> &mdash; Sufjan Stevens</figcaption>
 </figure>
 <hr>
 {% include chapter-date.html %}

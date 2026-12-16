@@ -81,12 +81,24 @@ article.post figure p {
     margin-bottom: 0.45rem;
 }
 
-article.post figure p:last-child {
+article.post figure p:last-of-type {
     margin-bottom: 0;
 }
 
 article.post figure p:nth-child(even) {
     text-indent: 2rem;
+}
+
+/* song credit for chapter epigraphs */
+article.post figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--text-muted);
+}
+
+article.post figcaption cite {
+    font-style: italic;
 }
 
 article.post .center > p {

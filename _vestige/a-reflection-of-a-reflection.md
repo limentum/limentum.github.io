@@ -1,12 +1,11 @@
 ---
-layout: vestige
 title: A Reflection of a Reflection
 chapter: 1
 date: 2017-03-11
 last_modified_at: 2024-11-27
 ---
 <small id="useless" aria-hidden="true">It's been a while since I've written anything. I've been busy with work, and I've been busy with life. I've been busy with everything but writing. I've been busy with everything but myself. I've been busy with everything but my own thoughts. I've been busy with everything but my own feelings. I've been busy with everything but my own life. I've been busy with everything but my own reflection.</small>
-<figure markdown="1" aria-label="Seven Swans by Sufjan Stevens">
+<figure markdown="1">
 We didn't sleep too late,
 
 there was a fire in the yard.
@@ -24,6 +23,7 @@ I heard a voice in my mind,
 "I will try, I will try, I will try."
 
 I will try, I will try, I will try.
+<figcaption><cite>Seven Swans</cite> &mdash; Sufjan Stevens</figcaption>
 </figure>
 <hr>
 {% include chapter-date.html %}

@@ -17,4 +17,9 @@ group :jekyll_plugins do
   gem "jekyll-sitemap", "~> 1.4"
 end
 
+# Used in CI to check the built site for broken links/images.
+group :test do
+  gem "html-proofer", "~> 5.0"
+end
+
 gem "bigdecimal" # Required by Liquid 4.0.x on Ruby 3.4+

@@ -1,10 +1,9 @@
 if ('serviceWorker' in navigator) {
 	window.addEventListener('load', async function() {
 		try {
-			const registration = await navigator.serviceWorker.register('/service_worker.js');
-			console.log('ServiceWorker registration successful with scope: ', registration.scope);
+			await navigator.serviceWorker.register('/service_worker.js');
 		} catch (err) {
-			console.log('ServiceWorker registration failed: ', err);
+			console.warn('ServiceWorker registration failed: ', err);
 		}
 	});
 }

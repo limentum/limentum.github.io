@@ -1,12 +1,11 @@
 ---
-layout: vestige
 title: Someone Else Will See It For Yourself
 chapter: 3
 date: 2017-03-12
 last_modified_at: 2024-04-10
 ---
 <small id="useless" aria-hidden="true">In my dreams I'm on a porch with you. I promise you I've been doing well in your name. And I won't try to speak with you again. Until I watch my last breath dissipate</small>
-<figure markdown="1" aria-label="Speak With the Dead by Foxing & WHY?">
+<figure markdown="1">
 Last night,
 
 the smoke from the bonfire followed me.
@@ -20,8 +19,10 @@ But there is nothing to do but wait.
 So here I wait.
 
 Here I wait, until I fall asleep.
+<figcaption><cite>Speak With the Dead</cite> &mdash; Foxing &amp; WHY?</figcaption>
 </figure>
 <hr>
+{% include chapter-date.html %}
 Who said that?
 
 It sounded distant, but I could almost tell it was meant for me. I shut the door as fast as I can manage, locking it behind me. Turning around, I glance further into the cabin.

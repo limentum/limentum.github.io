@@ -1,12 +1,11 @@
 ---
-layout: vestige
 title: "Interlude: The Party"
 chapter: 3.5
 date: 2012-04-13
 last_modified_at: 2024-04-10
 ---
 <small id="useless" aria-hidden="true">a reflection of a reflection of a reflection of a reflec</small>
-<figure markdown="1" aria-label="Plane Crash by Covey">
+<figure markdown="1">
 As the night fills the sky,
 
 all my fears are dissipating.
@@ -26,6 +25,7 @@ try my best to play pretend.
 I'm away on holiday,
 
 Just on a trip to get away.
+<figcaption><cite>Plane Crash</cite> &mdash; Covey</figcaption>
 </figure>
 <hr>
 {% include chapter-date.html %}
