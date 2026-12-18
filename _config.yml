@@ -87,3 +87,4 @@ exclude:
   - vendor
   - .frontmatter
   - _drafts
+  - scripts

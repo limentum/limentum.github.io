@@ -98,6 +98,7 @@ self.addEventListener('fetch', function(event) {
   var requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
   if (requestUrl.pathname === '{{ "/service_worker.js" | relative_url }}') return;
+  if (requestUrl.pathname.endsWith('.epub')) return;
 
   if (event.request.mode === 'navigate') {
     var isIndex = requestUrl.pathname.endsWith('/') || requestUrl.pathname.endsWith('.xml');
