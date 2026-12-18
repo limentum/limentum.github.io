@@ -3,7 +3,7 @@
 <head>
 	{%- include head.html -%}
 </head>
-<body>
+<body{% if layout.is_chapter %} class="chapter-page"{% endif %}>
 	{%- include header.html -%}
 	<main id="bodyHome">
     	{{ content }}

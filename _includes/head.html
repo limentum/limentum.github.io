@@ -7,10 +7,20 @@
 <script>
 	(function() {
 		try {
+			var doc = document.documentElement;
 			var saved = localStorage.getItem('theme');
 			var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
 			if (saved === 'light' || (!saved && prefersLight)) {
-				document.documentElement.classList.add('light-mode');
+				doc.classList.add('light-mode');
+			}
+			var rawReader = localStorage.getItem('readerSettings');
+			if (rawReader) {
+				var reader = JSON.parse(rawReader);
+				if (reader && typeof reader === 'object') {
+					if (reader.font === 'serif') doc.setAttribute('data-reader-font', 'serif');
+					if (reader.size === 'sm' || reader.size === 'lg' || reader.size === 'xl') doc.setAttribute('data-reader-size', reader.size);
+					if (reader.width === 'narrow' || reader.width === 'wide') doc.setAttribute('data-reader-width', reader.width);
+				}
 			}
 		} catch (e) {}
 	})();

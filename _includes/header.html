@@ -19,6 +19,38 @@
             </ul>
         </nav>
         <div class="header-actions">
+            {%- if layout.is_chapter -%}
+            <div class="reader-settings-wrap">
+                <button id="readerSettingsToggle" type="button" aria-label="Reader settings" aria-expanded="false" aria-controls="readerSettingsMenu" aria-haspopup="true" title="Reader settings">Aa</button>
+                <div id="readerSettingsMenu" class="reader-settings-menu" role="region" aria-label="Reader settings" hidden>
+                    <div class="reader-setting-group">
+                        <span class="reader-setting-label">Typeface</span>
+                        <div class="reader-setting-options" role="group" aria-label="Typeface">
+                            <button type="button" data-reader-setting="font" data-reader-value="sans" aria-pressed="true">Sans</button>
+                            <button type="button" data-reader-setting="font" data-reader-value="serif" aria-pressed="false">Serif</button>
+                        </div>
+                    </div>
+                    <div class="reader-setting-group">
+                        <span class="reader-setting-label">Text size</span>
+                        <div class="reader-setting-options" role="group" aria-label="Text size">
+                            <button type="button" data-reader-setting="size" data-reader-value="sm" aria-pressed="false">S</button>
+                            <button type="button" data-reader-setting="size" data-reader-value="md" aria-pressed="true">M</button>
+                            <button type="button" data-reader-setting="size" data-reader-value="lg" aria-pressed="false">L</button>
+                            <button type="button" data-reader-setting="size" data-reader-value="xl" aria-pressed="false">XL</button>
+                        </div>
+                    </div>
+                    <div class="reader-setting-group">
+                        <span class="reader-setting-label">Line width</span>
+                        <div class="reader-setting-options" role="group" aria-label="Line width">
+                            <button type="button" data-reader-setting="width" data-reader-value="narrow" aria-pressed="false">Narrow</button>
+                            <button type="button" data-reader-setting="width" data-reader-value="medium" aria-pressed="true">Medium</button>
+                            <button type="button" data-reader-setting="width" data-reader-value="wide" aria-pressed="false">Wide</button>
+                        </div>
+                    </div>
+                    <button type="button" id="readerSettingsReset" class="reader-settings-reset">Reset to defaults</button>
+                </div>
+            </div>
+            {%- endif -%}
             <button id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle color theme">
                 <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="4"></circle>
