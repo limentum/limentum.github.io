@@ -83,24 +83,44 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 	}
 
+	const prefersLightQuery = window.matchMedia?.('(prefers-color-scheme: light)');
+
+	function getSystemPrefersLight() {
+		return Boolean(prefersLightQuery?.matches);
+	}
+
+	function isLightThemeActive() {
+		if (root.classList.contains('light-mode')) return true;
+		if (root.classList.contains('dark-mode')) return false;
+		return getSystemPrefersLight();
+	}
+
 	function syncThemeButton(isLight) {
 		if (!themeToggle) return;
 		themeToggle.setAttribute('aria-pressed', String(isLight));
 		themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
 	}
 
-	syncThemeButton(root.classList.contains('light-mode'));
+	function applyThemeOverride(theme) {
+		root.classList.toggle('light-mode', theme === 'light');
+		root.classList.toggle('dark-mode', theme === 'dark');
+		syncThemeButton(theme ? theme === 'light' : getSystemPrefersLight());
+	}
+
+	syncThemeButton(isLightThemeActive());
 
 	themeToggle?.addEventListener('click', (event) => {
 		event.preventDefault();
-		const isLight = root.classList.toggle('light-mode');
-		writeStorage('theme', isLight ? 'light' : 'dark');
-		syncThemeButton(isLight);
+		const nextIsLight = !isLightThemeActive();
+		const override = nextIsLight === getSystemPrefersLight()
+			? null
+			: (nextIsLight ? 'light' : 'dark');
+		writeStorage('theme', override);
+		applyThemeOverride(override);
 	});
 
-	window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', (event) => {
-		if (readStorage('theme')) return;
-		root.classList.toggle('light-mode', event.matches);
+	prefersLightQuery?.addEventListener('change', (event) => {
+		if (root.classList.contains('light-mode') || root.classList.contains('dark-mode')) return;
 		syncThemeButton(event.matches);
 	});
 

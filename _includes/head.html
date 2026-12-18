@@ -6,13 +6,17 @@
 {% seo %}
 <script>
 	(function() {
+		var doc = document.documentElement;
+		var saved = null;
 		try {
-			var doc = document.documentElement;
-			var saved = localStorage.getItem('theme');
-			var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-			if (saved === 'light' || (!saved && prefersLight)) {
-				doc.classList.add('light-mode');
-			}
+			saved = localStorage.getItem('theme');
+		} catch (e) {}
+		if (saved === 'light') {
+			doc.classList.add('light-mode');
+		} else if (saved === 'dark') {
+			doc.classList.add('dark-mode');
+		}
+		try {
 			var rawReader = localStorage.getItem('readerSettings');
 			if (rawReader) {
 				var reader = JSON.parse(rawReader);

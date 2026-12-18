@@ -17,6 +17,7 @@
 }
 
 :root {
+    color-scheme: dark;
     --primary-color: #e46e55;
     --secondary-color: #84cab7;
     --tertiary-color: #493657;
@@ -33,6 +34,15 @@
     --divider-color: rgba(207, 186, 225, 0.28);
     --link-color: #84cab7;
     --link-visited: #b8a4d6;
+    --theme-toggle-hover-border: var(--quaternary-color);
+    --theme-toggle-hover-color: var(--quaternary-color);
+    --theme-toggle-hover-bg: rgba(255, 214, 112, 0.12);
+    --reader-menu-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    --footer-nav-hover-border: var(--quaternary-color);
+    --footer-nav-hover-bg: rgba(255, 214, 112, 0.1);
+    --footer-nav-hover-color: var(--quaternary-color);
+    --menu-backdrop-bg: rgba(0, 0, 0, 0.45);
+    --header-nav-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
 
     --background-color: var(--bg-color);
     --lightblack: var(--surface-color);
@@ -45,8 +55,8 @@
     scroll-behavior: smooth;
 }
 
-:root.light-mode,
-body.light-mode {
+@mixin light-mode-vars {
+    color-scheme: light;
     --primary-color: #cc5239;
     --bg-color: #f9f8f6;
     --surface-color: #efedf2;
@@ -58,6 +68,26 @@ body.light-mode {
     --divider-color: rgba(73, 54, 87, 0.24);
     --link-color: #1a6e5b;
     --link-visited: #6b4c82;
+    --theme-toggle-hover-border: var(--tertiary-color);
+    --theme-toggle-hover-color: var(--tertiary-color);
+    --theme-toggle-hover-bg: rgba(73, 54, 87, 0.1);
+    --reader-menu-shadow: 0 12px 24px rgba(22, 22, 28, 0.14);
+    --footer-nav-hover-border: var(--tertiary-color);
+    --footer-nav-hover-bg: var(--tertiary-color);
+    --footer-nav-hover-color: #fff;
+    --menu-backdrop-bg: rgba(22, 22, 28, 0.25);
+    --header-nav-shadow: 0 12px 24px rgba(22, 22, 28, 0.12);
+}
+
+:root.light-mode,
+body.light-mode {
+    @include light-mode-vars;
+}
+
+@media screen and (prefers-color-scheme: light) {
+    :root:not(.dark-mode) {
+        @include light-mode-vars;
+    }
 }
 
 body {
@@ -260,20 +290,13 @@ hr {
 }
 
 #themeToggle:is(:hover, :focus-visible) {
-    border-color: var(--quaternary-color);
-    color: var(--quaternary-color);
-    background-color: rgba(255, 214, 112, 0.12);
+    border-color: var(--theme-toggle-hover-border);
+    color: var(--theme-toggle-hover-color);
+    background-color: var(--theme-toggle-hover-bg);
 }
 
 #themeToggle:active {
     transform: scale(0.95);
-}
-
-:root.light-mode #themeToggle:is(:hover, :focus-visible),
-body.light-mode #themeToggle:is(:hover, :focus-visible) {
-    border-color: var(--tertiary-color);
-    color: var(--tertiary-color);
-    background-color: rgba(73, 54, 87, 0.1);
 }
 
 #themeToggle .icon-sun {
@@ -292,6 +315,16 @@ body.light-mode #themeToggle .icon-sun {
 :root.light-mode #themeToggle .icon-moon,
 body.light-mode #themeToggle .icon-moon {
     display: block;
+}
+
+@media screen and (prefers-color-scheme: light) {
+    :root:not(.dark-mode) #themeToggle .icon-sun {
+        display: none;
+    }
+
+    :root:not(.dark-mode) #themeToggle .icon-moon {
+        display: block;
+    }
 }
 
 /* Reader settings popover */
@@ -342,16 +375,11 @@ body.light-mode #themeToggle .icon-moon {
     background-color: var(--surface-color);
     border: 1px solid var(--border-strong);
     border-radius: 10px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    box-shadow: var(--reader-menu-shadow);
     z-index: 110;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
-}
-
-:root.light-mode .reader-settings-menu,
-body.light-mode .reader-settings-menu {
-    box-shadow: 0 12px 24px rgba(22, 22, 28, 0.14);
 }
 
 .reader-setting-group {
@@ -729,16 +757,9 @@ a.reversefootnote:hover {
 }
 
 #footerNav a:is(:hover, :focus-visible) {
-    border-color: var(--quaternary-color);
-    color: var(--quaternary-color);
-    background-color: rgba(255, 214, 112, 0.1);
-}
-
-:root.light-mode #footerNav a:is(:hover, :focus-visible),
-body.light-mode #footerNav a:is(:hover, :focus-visible) {
-    border-color: var(--tertiary-color);
-    background-color: var(--tertiary-color);
-    color: #fff;
+    border-color: var(--footer-nav-hover-border);
+    color: var(--footer-nav-hover-color);
+    background-color: var(--footer-nav-hover-bg);
 }
 
 /* Skip link & mobile menu controls */
@@ -838,16 +859,11 @@ body.light-mode #footerNav a:is(:hover, :focus-visible) {
         position: fixed;
         inset: 0;
         z-index: 1;
-        background-color: rgba(0, 0, 0, 0.45);
+        background-color: var(--menu-backdrop-bg);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transition: opacity 0.2s ease, visibility 0s linear 0.2s;
-    }
-
-    :root.light-mode .menu-backdrop,
-    body.light-mode .menu-backdrop {
-        background-color: rgba(22, 22, 28, 0.25);
     }
 
     #headerNav {
@@ -865,18 +881,13 @@ body.light-mode #footerNav a:is(:hover, :focus-visible) {
         padding: 0.75rem 1rem 1rem;
         border-top: 1px solid var(--divider-color);
         border-bottom: 1px solid var(--divider-color);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+        box-shadow: var(--header-nav-shadow);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transform: translateY(-6px);
         transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
         z-index: 2;
-    }
-
-    :root.light-mode #headerNav,
-    body.light-mode #headerNav {
-        box-shadow: 0 12px 24px rgba(22, 22, 28, 0.12);
     }
 
     #headerNavList {
@@ -998,9 +1009,11 @@ body.light-mode #footerNav a:is(:hover, :focus-visible) {
 
 @media print {
     :root,
+    :root.dark-mode,
     :root.light-mode,
     body,
     body.light-mode {
+        color-scheme: light;
         --bg-color: #fff;
         --surface-color: #fff;
         --surface-hover: #fff;
