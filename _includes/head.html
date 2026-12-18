@@ -20,27 +20,15 @@
 {%- if page.collection == 'vestige' or page.collection == 'obfuscation' or page.use_chapter_css -%}
 <link rel="stylesheet" href="{{ '/assets/css/chapter.css' | relative_url }}?v={{ '/assets/css/chapter.css' | asset_hash }}">
 {%- endif -%}
-<script src="{{ '/assets/js/script.js' | relative_url }}?v={{ '/assets/js/script.js' | asset_hash }}" defer></script>
+<script src="{{ '/assets/js/script.js' | relative_url }}?v={{ '/assets/js/script.js' | asset_hash }}" data-service-worker="{{ '/service_worker.js' | relative_url }}" defer></script>
 {%- if page.collection == 'vestige' -%}
-{%- unless page.is_index -%}
-{%- assign sorted_vestige_head = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" -%}
-{%- for item in sorted_vestige_head -%}
-{%- if item.url == page.url -%}
-{%- unless forloop.first -%}
-{%- assign prev_idx = forloop.index0 | minus: 1 -%}
-<link rel="prev" href="{{ sorted_vestige_head[prev_idx].url | absolute_url }}">
-{%- endunless -%}
-{%- unless forloop.last -%}
-{%- assign next_idx = forloop.index0 | plus: 1 -%}
-<link rel="next" href="{{ sorted_vestige_head[next_idx].url | absolute_url }}">
-{%- endunless -%}
-{%- endif -%}
-{%- endfor -%}
-{%- endunless -%}
+{%- if page.previous -%}<link rel="prev" href="{{ page.previous.url | absolute_url }}">{%- endif -%}
+{%- if page.next -%}<link rel="next" href="{{ page.next.url | absolute_url }}">{%- endif -%}
 {%- endif -%}
 {%- assign feed_pages = site.pages | where_exp: "item", "item.feed_collection" -%}
-{%- if page.collection -%}
-{%- assign collection_feeds = feed_pages | where: "feed_collection", page.collection -%}
+{%- assign feed_scope = page.collection | default: page.feed_scope -%}
+{%- if feed_scope -%}
+{%- assign collection_feeds = feed_pages | where: "feed_collection", feed_scope -%}
 {%- if collection_feeds.size > 0 -%}
 {%- assign feed_pages = collection_feeds -%}
 {%- endif -%}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 {%- assign feed_link = page.link | default: '/' -%}
 {%- assign sort_key = page.sort_by | default: 'chapter' -%}
-{%- assign raw_items = site[page.feed_collection] | where_exp: 'item', 'item.is_index != true' -%}
+{%- assign raw_items = site[page.feed_collection] -%}
 {%- assign sorted_items = raw_items | sort: sort_key -%}
 {%- if page.sort_reverse -%}
 {%- assign sorted_items = sorted_items | reverse -%}
@@ -35,6 +35,9 @@
 		<uri>{{ feed_author_url | xml_escape }}</uri>
 		{%- endif %}
 	</author>
+	{%- assign site_root = '/' | absolute_url -%}
+	{%- assign abs_href = 'href="' | append: site_root -%}
+	{%- assign abs_src = 'src="' | append: site_root -%}
 	{%- for post in sorted_items %}
 	<entry>
 		<title>{{ post.title | xml_escape }}</title>
@@ -44,7 +47,10 @@
 		{%- endif %}
 		<updated>{{ post.last_modified_at | default: post.date | default: site.time | date_to_xmlschema }}</updated>
 		<id>{{ post.url | absolute_url }}</id>
-		<content type="html">{{ post.content | xml_escape }}</content>
+		{%- if post.description %}
+		<summary>{{ post.description | strip_html | xml_escape }}</summary>
+		{%- endif %}
+		<content type="html" xml:base="{{ post.url | absolute_url }}">{{ post.content | replace: 'href="/', abs_href | replace: 'src="/', abs_src | xml_escape }}</content>
 	</entry>
 	{%- endfor %}
 </feed>
