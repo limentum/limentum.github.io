@@ -43,10 +43,17 @@ collections:
   vestige:
     output: true
     permalink: /vestige/:title
+    sort_by: chapter
 
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-minifier
+
+jekyll-minifier:
+  exclude:
+    - service_worker.js
+    - feeds/*.xml
 
 kramdown:
   input: GFM
