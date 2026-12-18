@@ -1,4 +1,4 @@
 {%- assign words = include.content | default: page.content | strip_html | number_of_words -%}
 {%- assign minutes = words | plus: 100 | divided_by: 200 -%}
 {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
-{{ minutes }} min read
+{%- if include.minutes_only -%}{{ minutes }}{%- else -%}{{ minutes }} min read{%- endif -%}
