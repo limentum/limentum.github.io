@@ -1,16 +1,35 @@
 ---
 layout: default
+is_chapter: true
 ---
+<div id="readingProgress" class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
 {%- include breadcrumb.html -%}
+{%- capture reading_minutes -%}{%- include reading-time.html content=content minutes_only=true -%}{%- endcapture -%}
+{%- assign reading_minutes = reading_minutes | strip -%}
 <article class="post"
     data-vestige-url="{{ page.url | relative_url }}"
     data-vestige-chapter="{{ page.chapter | escape }}"
-    data-vestige-title="{{ page.title | escape }}">
+    data-vestige-title="{{ page.title | escape }}"
+    data-reading-minutes="{{ reading_minutes }}">
     <h1><a href="{{ page.url | relative_url }}">{{ page.title }}</a></h1>
     <div class="chapter-meta">
         {%- if page.chapter -%}<span>Chapter {{ page.chapter }}</span><span aria-hidden="true">&middot;</span>{%- endif -%}
-        <span class="reading-time">{%- include reading-time.html content=content -%}</span>
+        <span class="reading-time" data-total-minutes="{{ reading_minutes }}">{{ reading_minutes }} min read</span>
     </div>
+    {%- if page.content_notes and page.content_notes != empty -%}
+    <details class="content-notes">
+        <summary>Content notes</summary>
+        {%- if page.content_notes.first -%}
+        <ul>
+            {%- for note in page.content_notes -%}
+            <li>{{ note | escape }}</li>
+            {%- endfor -%}
+        </ul>
+        {%- else -%}
+        <p>{{ page.content_notes | escape }}</p>
+        {%- endif -%}
+    </details>
+    {%- endif -%}
     {%- comment -%}Chapter date goes right after the epigraph's <hr>, i.e. the first <hr /> in the chapter; prepended if there is none.{%- endcomment -%}
     {%- capture chapter_date -%}{% include chapter-date.html %}{%- endcapture -%}
     {%- assign epigraph_break = '<hr />' -%}
@@ -22,7 +41,7 @@ layout: default
     {{ content }}
     {%- endif -%}
 </article>
-<hr>
+<hr class="chapter-nav-divider">
 <nav id="chapterNav" aria-label="Chapter navigation">
     <ul>
         {%- if page.previous -%}
