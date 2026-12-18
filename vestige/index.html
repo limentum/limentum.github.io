@@ -6,12 +6,27 @@ permalink: /vestige/
 is_index: true
 use_chapter_css: true
 feed_scope: vestige
-last_modified_at: 2024-05-04
 ---
 {%- include breadcrumb.html -%}
 <small id="useless" aria-hidden="true">a vestige of the puzzle, a fragment of the whole. each unique, imperfect,
 	imperatively connected.</small>
 <h1 class="page-title">Vestige</h1>
+{%- assign total_words = 0 -%}
+{%- for post in site.vestige -%}
+	{%- assign chapter_words = post.content | strip_html | number_of_words -%}
+	{%- assign total_words = total_words | plus: chapter_words -%}
+{%- endfor -%}
+{%- assign total_minutes = total_words | plus: 100 | divided_by: 200 -%}
+{%- if total_minutes < 1 -%}{%- assign total_minutes = 1 -%}{%- endif -%}
+{%- assign total_hours = total_minutes | divided_by: 60 -%}
+{%- assign rem_minutes = total_minutes | modulo: 60 -%}
+<p class="story-meta">
+	<span>{{ site.vestige.size }} {% if site.vestige.size == 1 %}chapter{% else %}chapters{% endif %}</span>
+	<span aria-hidden="true">&middot;</span>
+	<span>{{ total_words | number_with_delimiter }} words</span>
+	<span aria-hidden="true">&middot;</span>
+	<span>~{% if total_hours > 0 %}{{ total_hours }} hr {% endif %}{{ rem_minutes }} min read</span>
+</p>
 <aside id="continueReading" class="continue-reading" aria-label="Continue reading" hidden>
 	<div class="continue-reading-info">
 		<span class="continue-reading-label">Continue where you left off</span>
@@ -29,16 +44,29 @@ last_modified_at: 2024-05-04
 			<tr>
 				<th><abbr title="Chapter Number">#</abbr></th>
 				<th>Chapter</th>
+				<th class="toc-date">Date</th>
+				<th class="toc-length">Length</th>
 			</tr>
 		</thead>
 		<tbody>
 			{%- for post in site.vestige -%}
 			<tr data-vestige-chapter="{{ post.chapter | escape }}" data-vestige-title="{{ post.title | escape }}">
 				<td>{{ post.chapter }}</td>
-				<td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
+				<td>
+					<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+					{%- if post.summary -%}
+					<p class="toc-summary">{{ post.summary | escape }}</p>
+					{%- endif -%}
+				</td>
+				<td class="toc-date">{%- if post.date -%}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>{%- endif -%}</td>
+				<td class="toc-length">{%- include reading-time.html content=post.content -%}</td>
 			</tr>
 			{%- endfor -%}
 		</tbody>
 	</table>
 </nav>
-<p class="center"><a href="{{ '/feeds/vestige.xml' | relative_url }}">Atom Feed</a></p>
+<div class="center toc-links">
+	<a href="{{ '/vestige.epub' | relative_url }}" download="vestige.epub">Download EPUB</a>
+	<span aria-hidden="true">&middot;</span>
+	<a href="{{ '/feeds/vestige.xml' | relative_url }}">Atom Feed</a>
+</div>

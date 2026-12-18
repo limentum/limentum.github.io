@@ -2,7 +2,6 @@
 title: As If You Know the Story
 chapter: 2
 date: 2017-03-12
-last_modified_at: 2024-04-10
 ---
 <small id="useless" data-credit="The End of the World by Sylvia Dee" aria-hidden="true">why does the sun go on shining? Why does the sea rush to shore? Don't they know it's the end of the world? 'Cause you don't love me anymore.</small>
 <figure markdown="1">

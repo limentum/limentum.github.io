@@ -19,11 +19,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
           bundler-cache: true
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y pandoc librsvg2-bin fonts-roboto
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -31,6 +35,9 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+          OG_IMAGE_REQUIRED: "1"
+      - name: Build Vestige EPUB
+        run: bundle exec ruby scripts/build-epub.rb _site/vestige.epub
       - name: Check built site for broken links
         run: bundle exec htmlproofer ./_site --disable-external
       - name: Upload artifact
