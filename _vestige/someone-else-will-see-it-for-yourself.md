@@ -22,7 +22,6 @@ Here I wait, until I fall asleep.
 <figcaption><cite>Speak With the Dead</cite> &mdash; Foxing &amp; WHY?</figcaption>
 </figure>
 <hr>
-{% include chapter-date.html %}
 Who said that?
 
 It sounded distant, but I could almost tell it was meant for me. I shut the door as fast as I can manage, locking it behind me. Turning around, I glance further into the cabin.

@@ -26,7 +26,6 @@ I will try, I will try, I will try.
 <figcaption><cite>Seven Swans</cite> &mdash; Sufjan Stevens</figcaption>
 </figure>
 <hr>
-{% include chapter-date.html %}
 Staring into the bathroom mirror, I looked over the messy and matted mess on my head. Too much of a restless sleeper, visual disaster by morning.
 
 I hop in one of the shower stalls, taking a moment to comb out the curls and knots. The warm water feels nice, comforting me after such a restless sleep. This trip was clearly stressing the hell out of me.

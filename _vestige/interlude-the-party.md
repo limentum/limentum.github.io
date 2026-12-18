@@ -28,7 +28,6 @@ Just on a trip to get away.
 <figcaption><cite>Plane Crash</cite> &mdash; Covey</figcaption>
 </figure>
 <hr>
-{% include chapter-date.html %}
 I was sitting on my bed, back against the bedframe with my knees raised in front of me, holding up my laptop. I had been spending the last few hours writing an essay for my English class, specifically answering the topic question my teacher had given everybody: "How do our past experiences influence our decisions?" The question was simple enough, it's a universally recognized idea that stuff happens to us and influences our decision making. I mean, that's what it means to grow, right? You gain more knowledge as you live through life and form new memories, and that helps you make more informed decisions in the future.
 
 I've never really been too good at writing anything analytical. Essays and research papers that required informed arguments that helped to prove your point? Those were an entirely unknown game to me, one which I had never managed to breeze through. Of course, we were supposed to use some of the books we've read this year as evidence for our arguments, so that at least made it a bit easier, even if most of the books were ones from nearly five decades ago and definitely out of touch at this point. The sound of my laptop's keys clicking as I typed away were the only sounds I could pick up in the room. I had my earphones in for a bit, but those always hurt my ears after a while, so I had taken them out.

@@ -26,7 +26,6 @@ it's in your afterlife.
 <figcaption><cite>Age of Adz</cite> &mdash; Sufjan Stevens</figcaption>
 </figure>
 <hr>
-{% include chapter-date.html %}
 I stood by the pickup counter, lightly tapping my foot as I waited for the employee to ring the bell on the counter and shout my name. The cafe was surprisingly busy, much more so than I remembered it usually being. I had ordered two egg and cheese breakfast sandwiches, along with two coffees for Liam and I. There wasn't many tables to sit at, and they were all taken long ago. Thankfully we weren't planning on eating in here anyway.
 
 While I was getting our breakfast, Liam went to the store a few doors down so we could get some groceries to hopefully last us the trip. He never really learned how to cook much, with the exception of instant ramen or microwave dinners, so I thought of this as a good idea to fix that. I wouldn't call myself a good cook or anything, but I used the shared kitchen in the dorms pretty damn frequently because I never signed up for the university meal plan.

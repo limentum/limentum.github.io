@@ -11,25 +11,25 @@ layout: default
         {%- if page.chapter -%}<span>Chapter {{ page.chapter }}</span><span aria-hidden="true">&middot;</span>{%- endif -%}
         <span class="reading-time">{%- include reading-time.html content=content -%}</span>
     </div>
+    {%- comment -%}Chapter date goes right after the epigraph's <hr>, i.e. the first <hr /> in the chapter; prepended if there is none.{%- endcomment -%}
+    {%- capture chapter_date -%}{% include chapter-date.html %}{%- endcapture -%}
+    {%- assign epigraph_break = '<hr />' -%}
+    {%- if content contains epigraph_break -%}
+    {%- assign epigraph_with_date = epigraph_break | append: chapter_date -%}
+    {{ content | replace_first: epigraph_break, epigraph_with_date }}
+    {%- else -%}
+    {{ chapter_date }}
     {{ content }}
+    {%- endif -%}
 </article>
 <hr>
 <nav id="chapterNav" aria-label="Chapter navigation">
     <ul>
-        {%- assign sorted_vestige = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" -%}
-        {%- for post in sorted_vestige -%}
-        {%- if post.url == page.url -%}
-        {%- unless forloop.first -%}
-        {%- assign previous_index = forloop.index0 | minus: 1 -%}
-        {%- assign previous_post = sorted_vestige[previous_index] -%}
-        <li id="previous"><a href="{{ previous_post.url | relative_url }}" rel="prev"><span class="chapter-nav-label">&larr; Previous</span><span class="chapter-nav-title">Ch. {{ previous_post.chapter }}: {{ previous_post.title }}</span></a></li>
-        {%- endunless -%}
-        {%- unless forloop.last -%}
-        {%- assign next_index = forloop.index0 | plus: 1 -%}
-        {%- assign next_post = sorted_vestige[next_index] -%}
-        <li id="next"><a href="{{ next_post.url | relative_url }}" rel="next"><span class="chapter-nav-label">Next &rarr;</span><span class="chapter-nav-title">Ch. {{ next_post.chapter }}: {{ next_post.title }}</span></a></li>
-        {%- endunless -%}
+        {%- if page.previous -%}
+        <li id="previous"><a href="{{ page.previous.url | relative_url }}" rel="prev"><span class="chapter-nav-label">&larr; Previous</span><span class="chapter-nav-title">Ch. {{ page.previous.chapter }}: {{ page.previous.title }}</span></a></li>
         {%- endif -%}
-        {%- endfor -%}
+        {%- if page.next -%}
+        <li id="next"><a href="{{ page.next.url | relative_url }}" rel="next"><span class="chapter-nav-label">Next &rarr;</span><span class="chapter-nav-title">Ch. {{ page.next.chapter }}: {{ page.next.title }}</span></a></li>
+        {%- endif -%}
     </ul>
 </nav>
