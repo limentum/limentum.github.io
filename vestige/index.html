@@ -4,7 +4,8 @@ title: Vestige
 description: "Table of contents for Vestige by Limentum."
 permalink: /vestige/
 is_index: true
-chapter: 0
+use_chapter_css: true
+feed_scope: vestige
 last_modified_at: 2024-05-04
 ---
 {%- include breadcrumb.html -%}
@@ -31,14 +32,11 @@ last_modified_at: 2024-05-04
 			</tr>
 		</thead>
 		<tbody>
-			{%- assign sorted_vestige = site.vestige | sort: 'chapter' -%}
-			{%- for post in sorted_vestige -%}
-			{%- unless post.is_index -%}
+			{%- for post in site.vestige -%}
 			<tr data-vestige-chapter="{{ post.chapter | escape }}" data-vestige-title="{{ post.title | escape }}">
 				<td>{{ post.chapter }}</td>
 				<td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
 			</tr>
-			{%- endunless -%}
 			{%- endfor -%}
 		</tbody>
 	</table>
