@@ -3,11 +3,8 @@ layout: null
 ---
 // Define the name of the current cache
 var APP_PREFIX = 'LmntnPrjcts_';
-{%- assign vestige_chapters = site.vestige | where_exp: "item", "item.is_index != true" | sort: "chapter" -%}
-{%- capture cache_fingerprint -%}
-{{ '/assets/css/style.css' | asset_hash }}|{{ '/assets/css/chapter.css' | asset_hash }}|{{ '/assets/js/script.js' | asset_hash }}|{{ '/assets/fonts/roboto-latin.woff2' | asset_hash }}|{{ '/assets/fonts/reenie-beanie-400-latin.woff2' | asset_hash }}|{{ '/assets/images/logo84.webp' | asset_hash }}|{{ '/assets/images/logo128.png' | asset_hash }}|{{ '/assets/images/logo192.png' | asset_hash }}|{{ '/assets/images/favicon.ico' | asset_hash }}|{{ '/_config.yml' | asset_hash }}|{{ '/manifest.json' | asset_hash }}|{{ '/index.md' | asset_hash }}|{{ '/_vestige/index.html' | asset_hash }}|{{ '/obfuscation/index.html' | asset_hash }}|{{ '/offline.html' | asset_hash }}|{{ '/_layouts/default.html' | asset_hash }}|{{ '/_layouts/vestige.html' | asset_hash }}|{{ '/_includes/head.html' | asset_hash }}|{{ '/_includes/header.html' | asset_hash }}|{{ '/_includes/footer.html' | asset_hash }}|{{ '/_includes/breadcrumb.html' | asset_hash }}|{{ '/_includes/chapter-date.html' | asset_hash }}|{{ '/_includes/reading-time.html' | asset_hash }}{% for post in vestige_chapters %}|{{ post.url }}:{{ post.relative_path | asset_hash }}{% endfor %}
-{%- endcapture -%}
-var VERSION = '{{ cache_fingerprint | content_hash }}';
+{%- assign vestige_chapters = site.vestige -%}
+var VERSION = '__SW_BUILD_HASH__';
 var SITE_CACHE = APP_PREFIX + VERSION;
 var CORE_URLS = [
   '{{ "/" | relative_url }}',

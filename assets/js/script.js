@@ -1,7 +1,9 @@
+const serviceWorkerUrl = (document.currentScript && document.currentScript.dataset.serviceWorker) || '/service_worker.js';
+
 if ('serviceWorker' in navigator) {
 	window.addEventListener('load', async function() {
 		try {
-			await navigator.serviceWorker.register('/service_worker.js');
+			await navigator.serviceWorker.register(serviceWorkerUrl);
 		} catch (err) {
 			console.warn('ServiceWorker registration failed: ', err);
 		}
