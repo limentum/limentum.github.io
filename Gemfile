@@ -24,3 +24,4 @@ group :test do
 end
 
 gem "bigdecimal" # Required by Liquid 4.0.x on Ruby 3.4+
+gem "logger" # Required by Jekyll 4.4.x on Ruby 4.0+

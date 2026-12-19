@@ -234,6 +234,7 @@ DEPENDENCIES
   jekyll-minifier (~> 0.2)
   jekyll-seo-tag (~> 2.8)
   jekyll-sitemap (~> 1.4)
+  logger
 
 CHECKSUMS
   Ascii85 (2.0.2) sha256=b3e3101d74a0af28e4bdad58778758c7418112917d11db0a79e89af1e8f336e1
