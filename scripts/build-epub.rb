@@ -168,7 +168,7 @@ def render_chapter_html(chapter)
   # Strip hidden decorative quips that belong only to the web DOM
   html.gsub!(/<small\b[^>]*\bid=["']?useless["']?[^>]*>.*?<\/small>\s*/mi, "")
 
-  date_html = render_chapter_date(meta["date"])
+  date_html = render_chapter_date(meta["story_date"])
   unless date_html.empty?
     if html.include?("<hr />")
       html = html.sub("<hr />", "<hr />\n#{date_html}")

@@ -1,7 +1,8 @@
 ---
 title: "Interlude: The Party"
 chapter: 3.5
-date: 2012-04-13
+date: 2024-04-10
+story_date: 2012-04-13
 ---
 <small id="useless" aria-hidden="true">a reflection of a reflection of a reflection of a reflec</small>
 <figure markdown="1">

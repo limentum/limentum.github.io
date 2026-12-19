@@ -58,7 +58,7 @@ feed_scope: vestige
 					<p class="toc-summary">{{ post.summary | escape }}</p>
 					{%- endif -%}
 				</td>
-				<td class="toc-date">{%- if post.date -%}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>{%- endif -%}</td>
+				<td class="toc-date">{%- if post.story_date -%}<time datetime="{{ post.story_date | date: '%Y-%m-%d' }}">{{ post.story_date | date: "%b %-d, %Y" }}</time>{%- endif -%}</td>
 				<td class="toc-length">{%- include reading-time.html content=post.content -%}</td>
 			</tr>
 			{%- endfor -%}
