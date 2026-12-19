@@ -76,10 +76,12 @@ document.addEventListener('DOMContentLoaded', () => {
 			}
 		});
 
-		headerNav?.addEventListener('click', (event) => {
-			if (siteHeader.classList.contains('menu-open') && event.target.closest('a')) {
-				setMenuOpen(false);
-			}
+		headerNav?.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				if (siteHeader.classList.contains('menu-open')) {
+					setMenuOpen(false);
+				}
+			});
 		});
 	}
 
@@ -204,23 +206,22 @@ document.addEventListener('DOMContentLoaded', () => {
 			setReaderMenuOpen(nextOpen);
 		});
 
-		readerSettingsMenu.addEventListener('click', (event) => {
-			if (event.target.closest('#readerSettingsReset')) {
-				currentReaderSettings = { ...READER_DEFAULTS };
-				applyReaderSettings(currentReaderSettings);
-				writeStorage(READER_SETTINGS_KEY, null);
-				scheduleReadingProgressUpdate?.();
-				return;
-			}
-
-			const btn = event.target.closest('[data-reader-setting]');
-			if (!btn) return;
-			const { readerSetting: key, readerValue: val } = btn.dataset;
-			if (!READER_VALID[key]?.includes(val)) return;
-			currentReaderSettings[key] = val;
+		readerSettingsMenu.querySelector('#readerSettingsReset')?.addEventListener('click', () => {
+			currentReaderSettings = { ...READER_DEFAULTS };
 			applyReaderSettings(currentReaderSettings);
-			writeStorage(READER_SETTINGS_KEY, JSON.stringify(currentReaderSettings));
+			writeStorage(READER_SETTINGS_KEY, null);
 			scheduleReadingProgressUpdate?.();
+		});
+
+		readerSettingButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const { readerSetting: key, readerValue: val } = btn.dataset;
+				if (!READER_VALID[key]?.includes(val)) return;
+				currentReaderSettings[key] = val;
+				applyReaderSettings(currentReaderSettings);
+				writeStorage(READER_SETTINGS_KEY, JSON.stringify(currentReaderSettings));
+				scheduleReadingProgressUpdate?.();
+			});
 		});
 
 		document.addEventListener('click', (event) => {
