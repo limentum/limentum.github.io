@@ -54,6 +54,7 @@ jekyll-minifier:
   exclude:
     - service_worker.js
     - feeds/*.xml
+    - sitemap.xml
 
 kramdown:
   input: GFM
