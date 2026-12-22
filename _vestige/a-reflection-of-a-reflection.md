@@ -552,11 +552,16 @@ Elliot is putting on his coat and boots, Shae is in her room, and I assume that 
 
 I grab the polaroid again and take a seat on the side of the bed. It's not like the picture was some huge romantic gesture or anything, but it felt good to... be cared about? I didn't want to make a big deal out of it, that's the last thing I wanted to subject him to. But still, the past few months with Liam have been good for me, to say the least. I didn't want to linger too long inside, everyone probably out there already waiting. I put the photo in my wallet and put it in my pocket. When I step out into the living room, all of the lights are out, except for the porch light shining into the window. I assume Shae left while I was in the bedroom and turn on the living room light and pull out my phone to text Liam.
 
-**Jake**: *Does anyone need anything before I come out?*
+> **Jake**
+> Does anyone need anything before I come out?
+> {: .sms-out }
+{: .sms }
 
 It takes a moment, but eventually, he starts typing.
 
-**Liam**: *Alex would like one of the beers in the fridge if you can, that's probably it!*
+> **Liam**
+> Alex would like one of the beers in the fridge if you can, that's probably it!
+{: .sms }
 
 I head over to the kitchen to grab one of the beers from the fridge, and- fuck it, one for myself too. The only thing in the fridge is the drinks and I guess some chip dip or something? I didn't recognize it.
 

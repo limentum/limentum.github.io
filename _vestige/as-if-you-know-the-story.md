@@ -176,13 +176,18 @@ I set the bags on the kitchen counter and took another sip of my coffee. After m
 
 I pull my phone out of my pocket and check the group chat.
 
-**Jake**: *Hey! Planning on making dinner tonight, would you guys wanna come over?*
+> **Jake**
+> Hey! Planning on making dinner tonight, would you guys wanna come over?
+> {: .sms-out }
+{: .sms }
 
 Yeah, he definitely worded that better than my suggestion.
 
-**Shae**: *If I can get out of here in time to actually be there, then sure*
-
-**Shae**: *if not ill just eat all the leftovers lol*
+> **Shae**
+> If I can get out of here in time to actually be there, then sure
+>
+> if not ill just eat all the leftovers lol
+{: .sms }
 
 Nobody else had replied yet, which made it obvious that Shae was bored out of her mind and probably just scrolling on her phone. The only one in the group with a sporadic work schedule was Ty.
 

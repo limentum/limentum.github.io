@@ -70,27 +70,40 @@ He's definitely the newest member of our little group, if you can even call it a
 
 At first, he was someone I could only describe as uninterested. The 'assignments' were solo, but involved field trips to nearby parks and such, so we ended up talking a bit. The conversation wasn't too lively, but it was enough to keep me from going insane from the silence. I guess he was just shy, because after a few weeks, he started to open up a bit more. He's a pretty cool guy, I guess. He didn't talk about himself much, but he was always at least semi-interested in what I had to say. Not that I can complain, having the social skills of a rock, or *maybe* a tree.
 
-**Tyler**: *u goin to that party ive been hearing about?*
+> **Tyler**
+> u goin to that party ive been hearing about?
+{: .sms }
 
 Party? I wasn't made aware of anything like that, at least... not yet. Something in the back of my brain was telling me that Shae had ulterior motives about coming to my place so suddenly, but I'm still hoping that I'm wrong. I hate parties.
 
-**Jake**: *party? havent heard anything, are u going?*
-
-**Tyler**: *thinkin about it*
-
-think its gonna be over at chris's place, guess his parents r gone for the weekend or somethin
-
-**Jake**: *chrisssss? ughh that guy is such an asshole*
-
-**Tyler**: *yeah*
-
-**Tyler**: *u dont havee to go, but its prob more fun to have someone u actually know there*
+> **Jake**
+> party? havent heard anything, are u going?
+> {: .sms-out }
+>
+> **Tyler**
+> thinkin about it
+>
+> think its gonna be over at chris's place, guess his parents r gone for the weekend or somethin
+>
+> **Jake**
+> chrisssss? ughh that guy is such an asshole
+> {: .sms-out }
+>
+> **Tyler**
+> yeah
+>
+> u dont havee to go, but its prob more fun to have someone u actually know there
+{: .sms }
 
 The way he worded that was directed at me, but I could tell he didn't want to go on his own.
 
-**Jake**: *i guess ill think about it*
-
-**Tyler**: *sickk, lemme know if u decide to go*
+> **Jake**
+> i guess ill think about it
+> {: .sms-out }
+>
+> **Tyler**
+> sickk, lemme know if u decide to go
+{: .sms }
 
 Before I can type my farewells over IM, Shaela energetically bursts through the door, causing me to jump in my seat. She's wearing a bright yellow hoodie and a pair of jeans, her hair tied up in a ponytail. She's carrying a small bag with her, and she's grinning from ear to ear.
 
@@ -576,11 +589,13 @@ As I wake up, I’m blinded by the bright sun shining in through my windows, dir
 
 I slowly sit up, yawning as I lean back against the bed frame. I glanced around the room, noticing that the hide-a-bed had been folded back into the couch, Tyler nowhere to be seen. I reach over to my bedside table to check my phone, finding an unread text from him, sent a few hours ago.
 
-**Tyler**: *hey*
-
-**Tyler**: *woke up early, figured youd want 2 sleep in.*
-
-**Tyler**: *will call u later, might have somthin big i wanna share, will see*
+> **Tyler**
+> hey
+>
+> woke up early, figured youd want 2 sleep in.
+>
+> will call u later, might have somthin big i wanna share, will see
+{: .sms }
 
 A pair of oddly cryptic messages. Guess that confirms he isn’t here anymore. I wonder what he wants to talk about? I hope it’s not anything bad.
 
