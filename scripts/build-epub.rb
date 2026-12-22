@@ -86,6 +86,55 @@ EPUB_CSS = <<~CSS
     letter-spacing: 0.02em;
   }
 
+  blockquote.sms {
+    margin: 1.2em 0;
+    padding: 0.7em 0.85em;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+  }
+
+  blockquote.sms p {
+    text-indent: 0;
+    margin: 0 15% 0.55em 0;
+    padding: 0.45em 0.7em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    line-height: 1.45;
+    font-size: 0.92em;
+  }
+
+  blockquote.sms p:last-child {
+    margin-bottom: 0;
+  }
+
+  blockquote.sms p.sms-out {
+    margin-left: 15%;
+    margin-right: 0;
+    border-color: #888;
+  }
+
+  blockquote.sms p.sms-header {
+    margin: 0 0 0.65em;
+    padding: 0 0 0.4em;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.85em;
+  }
+
+  blockquote.sms p.sms-meta {
+    margin: 0.35em 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+    font-size: 0.8em;
+    font-style: italic;
+  }
+
   .content-notes {
     margin: 0 0 1.2em;
     padding: 0.6em 0.9em;

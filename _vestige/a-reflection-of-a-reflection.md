@@ -32,19 +32,29 @@ I hop in one of the shower stalls, taking a moment to comb out the curls and kno
 
 My phone pings, probably Shae and Liam–don't want to get it wet from checking. Just them trying to figure out when I'd be coming to pick them up, so we could leave. *Guess I should hurry up.* After turning off the water, I dry myself with the towel and grab my phone.
 
-**Shae**: *you guys almost ready to go? at this rate we'll be an hour behind schedule*
-
-**Liam**: *I'm ready! Sounds like Jake slept in, not answering texts or calls.*
+> **Shae**
+> you guys almost ready to go? at this rate we'll be an hour behind schedule
+>
+> **Liam**
+> I'm ready! Sounds like Jake slept in, not answering texts or calls.
+{: .sms }
 
 Shit, yeah, one missed call and a few more texts on top of that. Fuck. I started typing in a response.
 
-**Jake**: *does it rly matter what time we leave? the booking says to show up after 5*
-
-**Shae**: *i want to at least meet the guys tonight! alex works early tomorrow, ill kill you if we have to wait until tomorrow to see him*
+> **Jake**
+> does it rly matter what time we leave? the booking says to show up after 5
+> {: .sms-out }
+>
+> **Shae**
+> i want to at least meet the guys tonight! alex works early tomorrow, ill kill you if we have to wait until tomorrow to see him
+{: .sms }
 
 Liam was clearly dipping out of the convo now, waiting for me to respond.
 
-**Jake**: *just finished showering! packed last night so ill be like 10 mins tops*
+> **Jake**
+> just finished showering! packed last night so ill be like 10 mins tops
+> {: .sms-out }
+{: .sms }
 
 No more time to text right now. I toss my towel on the drying rack a moment, opting for some blue jeans with a white shirt and a black button-up over it, leaving it unbuttoned.
 
