@@ -176,9 +176,8 @@ I set the bags on the kitchen counter and took another sip of my coffee. After m
 
 I pull my phone out of my pocket and check the group chat.
 
-> **Jake**
+> **Liam**
 > Hey! Planning on making dinner tonight, would you guys wanna come over?
-> {: .sms-out }
 {: .sms }
 
 Yeah, he definitely worded that better than my suggestion.
