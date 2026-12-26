@@ -108,6 +108,11 @@ body.chapter-page .reading-progress-bar {
 }
 
 @mixin mood-light-vars {
+    --mood-fog-bg: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(120, 148, 168, 0.16), transparent 70%), radial-gradient(ellipse 80% 50% at 50% 100%, rgba(120, 148, 168, 0.12), transparent 72%);
+    --mood-night-bg: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(68, 86, 168, 0.11), transparent 68%), radial-gradient(ellipse at center, transparent 52%, rgba(30, 38, 78, 0.14) 100%);
+    --mood-memory-bg: radial-gradient(ellipse 80% 55% at 50% 12%, rgba(186, 132, 74, 0.13), transparent 70%), radial-gradient(ellipse at center, transparent 54%, rgba(128, 86, 40, 0.13) 100%);
+    --mood-dread-bg: radial-gradient(ellipse 85% 45% at 50% 100%, rgba(150, 32, 48, 0.13), transparent 68%), radial-gradient(ellipse at center, transparent 48%, rgba(88, 22, 32, 0.14) 100%);
+
     &[data-mood="fog"] {
         --bg-color: #eff3f5;
         --surface-color: #e3eaee;
@@ -117,7 +122,6 @@ body.chapter-page .reading-progress-bar {
         --primary-color: #366f87;
         --accents: #6b899e;
         --divider-color: rgba(54, 111, 135, 0.22);
-        --mood-fog-bg: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(120, 148, 168, 0.16), transparent 70%), radial-gradient(ellipse 80% 50% at 50% 100%, rgba(120, 148, 168, 0.12), transparent 72%);
     }
 
     &[data-mood="night"] {
@@ -129,7 +133,6 @@ body.chapter-page .reading-progress-bar {
         --primary-color: #4456a8;
         --accents: #6978bf;
         --divider-color: rgba(68, 86, 168, 0.22);
-        --mood-night-bg: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(68, 86, 168, 0.11), transparent 68%), radial-gradient(ellipse at center, transparent 52%, rgba(30, 38, 78, 0.14) 100%);
     }
 
     &[data-mood="memory"] {
@@ -141,7 +144,6 @@ body.chapter-page .reading-progress-bar {
         --primary-color: #a65c29;
         --accents: #9e7b52;
         --divider-color: rgba(128, 92, 54, 0.24);
-        --mood-memory-bg: radial-gradient(ellipse 80% 55% at 50% 12%, rgba(186, 132, 74, 0.13), transparent 70%), radial-gradient(ellipse at center, transparent 54%, rgba(128, 86, 40, 0.13) 100%);
     }
 
     &[data-mood="dread"] {
@@ -153,7 +155,6 @@ body.chapter-page .reading-progress-bar {
         --primary-color: #a62c3b;
         --accents: #99525c;
         --divider-color: rgba(166, 44, 59, 0.24);
-        --mood-dread-bg: radial-gradient(ellipse 85% 45% at 50% 100%, rgba(150, 32, 48, 0.13), transparent 68%), radial-gradient(ellipse at center, transparent 48%, rgba(88, 22, 32, 0.14) 100%);
     }
 }
 
