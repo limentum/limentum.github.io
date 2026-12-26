@@ -1,6 +1,7 @@
 ---
 title: "Interlude: The Party"
 chapter: 3.5
+mood: memory
 date: 2024-04-10
 story_date: 2012-04-13
 ---

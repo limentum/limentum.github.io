@@ -1,6 +1,7 @@
 ---
 title: Someone Else Will See It For Yourself
 chapter: 3
+mood: default
 date: 2024-04-10
 story_date: 2017-03-12
 ---
@@ -56,6 +57,8 @@ Tyler?
 
 I answer the call, still trying to figure out what's going on, "What is it?" I said, a noticeable irritation in my voice from the situation.
 
+{: data-mood="dread" }
+
 <span class=altFont>"why did you wake me?"</span> he replied. His voice sounded husky and irregular, probably having woken up moments ago. It's late enough in the day for it to be questionable that he's just getting up for the day. It isn't exactly out of the ordinary for him, though.
 
 "Wake you? Dude, you called me? Just tell me what you want cause I'm kindaaa busy right now!" I said hurriedly, trying not to come off as rude.
@@ -102,6 +105,8 @@ What the fuck just happened?
 
 I go back to my phone, dialling Ty's number once again. The phone rings a few times before he finally answers.
 
+{: data-mood="fog" }
+
 "Howdy! Whaddya need? You kinda caught me at a bad time, it's pretty busy right now at work.” He replied sincerely, his voice noticeably different from moments ago.
 
 “Oh, uh, sorry! Did you just call me?”
@@ -124,7 +129,7 @@ Hmm...
 
 “Yeah, will do!” My eyes widen, and I let out a sigh, “God, I'm just bothering you at this point. I give you permission to go back to work now!” I joked.
 
-No, you’re good! I like talking to you.” He said, I could almost hear the smile in his voice.
+No, you’re good! I like talking to you.” I could almost hear the smile in his voice.
 
 I laughed a tired laugh, “Yeah. You too.” A moment passed as neither of us spoke up, “Well, I should probably at least try calling them.”
 

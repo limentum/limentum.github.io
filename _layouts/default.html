@@ -1,5 +1,6 @@
+{%- assign page_mood = page.mood | default: '' | downcase | strip -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-CA' | replace: '_', '-' }}">
+<html lang="{{ site.lang | default: 'en-CA' | replace: '_', '-' }}"{% if page_mood == 'fog' or page_mood == 'night' or page_mood == 'memory' or page_mood == 'dread' %} data-mood="{{ page_mood }}"{% endif %}>
 <head>
 	{%- include head.html -%}
 </head>

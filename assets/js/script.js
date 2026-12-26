@@ -253,6 +253,56 @@ document.addEventListener('DOMContentLoaded', () => {
 		const readingTimeEl = vestigeArticle.querySelector('.reading-time');
 		const footerStatusEl = document.getElementById('footerReadingStatus');
 
+		const VALID_MOODS = new Set(['fog', 'night', 'memory', 'dread', 'default']);
+		function normalizeMood(raw) {
+			const value = (raw || '').trim().toLowerCase();
+			return VALID_MOODS.has(value) ? value : 'default';
+		}
+
+		const baseMood = normalizeMood(vestigeArticle.dataset.baseMood);
+		const moodMarkers = Array.from(vestigeArticle.querySelectorAll('[data-mood]')).filter((el) =>
+			VALID_MOODS.has((el.dataset.mood || '').trim().toLowerCase())
+		);
+		let currentMood = normalizeMood(root.getAttribute('data-mood'));
+
+		function applyMood(mood) {
+			const next = normalizeMood(mood);
+			if (next === currentMood) return;
+			currentMood = next;
+			if (next === 'default') {
+				root.removeAttribute('data-mood');
+			} else {
+				root.setAttribute('data-mood', next);
+			}
+		}
+
+		function syncActiveMood() {
+			if (moodMarkers.length === 0) return;
+			const triggerY = window.innerHeight * 0.4;
+			let nextMood = baseMood;
+			for (const marker of moodMarkers) {
+				if (marker.getBoundingClientRect().top <= triggerY) {
+					nextMood = normalizeMood(marker.dataset.mood);
+				} else {
+					break;
+				}
+			}
+			applyMood(nextMood);
+		}
+
+		const hasMoodObserver = moodMarkers.length > 0 && 'IntersectionObserver' in window;
+		if (hasMoodObserver) {
+			const moodObserver = new IntersectionObserver(() => {
+				syncActiveMood();
+			}, {
+				rootMargin: '100000px 0px -60% 0px',
+				threshold: 0
+			});
+			moodMarkers.forEach((marker) => moodObserver.observe(marker));
+			syncActiveMood();
+			window.addEventListener('resize', syncActiveMood, { passive: true });
+		}
+
 		const getMaxScroll = () => root.scrollHeight - window.innerHeight;
 		function getScrollProgress() {
 			const ratio = window.scrollY / Math.max(1, getMaxScroll());
@@ -295,6 +345,9 @@ document.addEventListener('DOMContentLoaded', () => {
 					footerStatusEl.textContent = footerText;
 				}
 			}
+			if (moodMarkers.length > 0 && !hasMoodObserver) {
+				syncActiveMood();
+			}
 		}
 
 		scheduleReadingProgressUpdate = () => {
@@ -322,10 +375,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 			if (shouldResume) {
 				jumpToScrollFraction(saved.scroll);
+				syncActiveMood();
 				history.replaceState?.(null, '', location.pathname + location.search);
 				document.fonts?.ready?.then(() => {
 					if (pendingRestoreScroll !== null) {
 						jumpToScrollFraction(pendingRestoreScroll);
+						syncActiveMood();
 						scheduleReadingProgressUpdate();
 					}
 				});

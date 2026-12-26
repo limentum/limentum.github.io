@@ -2,6 +2,12 @@
 layout: default
 is_chapter: true
 ---
+<div class="mood-atmosphere" aria-hidden="true">
+    <span class="mood-layer mood-layer-fog"></span>
+    <span class="mood-layer mood-layer-night"></span>
+    <span class="mood-layer mood-layer-memory"></span>
+    <span class="mood-layer mood-layer-dread"></span>
+</div>
 <div id="readingProgress" class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
 {%- include breadcrumb.html -%}
 {%- capture reading_minutes -%}{%- include reading-time.html content=content minutes_only=true -%}{%- endcapture -%}
@@ -10,7 +16,8 @@ is_chapter: true
     data-vestige-url="{{ page.url | relative_url }}"
     data-vestige-chapter="{{ page.chapter | escape }}"
     data-vestige-title="{{ page.title | escape }}"
-    data-reading-minutes="{{ reading_minutes }}">
+    data-reading-minutes="{{ reading_minutes }}"
+    data-base-mood="{{ page.mood | default: 'default' | downcase | strip | escape }}">
     <h1><a href="{{ page.url | relative_url }}">{{ page.title }}</a></h1>
     <div class="chapter-meta">
         {%- if page.chapter -%}<span>Chapter {{ page.chapter }}</span><span aria-hidden="true">&middot;</span>{%- endif -%}
