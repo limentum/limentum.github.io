@@ -1,0 +1,123 @@
+{%- if page.soundtrack -%}
+{%- assign st_json = page.soundtrack | jsonify -%}
+{%- assign st_first = st_json | slice: 0, 1 -%}
+{%- assign st_type = '' -%}
+{%- assign st_audio_src = '' -%}
+{%- assign st_bandcamp_src = '' -%}
+{%- assign st_bandcamp_themed = false -%}
+{%- assign st_title = 'Chapter soundtrack' -%}
+{%- assign st_artist = '' -%}
+{%- assign st_url = '' -%}
+{%- assign st_loop = 'true' -%}
+
+{%- if st_first == '{' -%}
+    {%- assign st = page.soundtrack -%}
+    {%- assign st_title_raw = st.title | default: '' | append: '' | strip -%}
+    {%- if st_title_raw != '' -%}{%- assign st_title = st_title_raw -%}{%- endif -%}
+    {%- assign st_artist = st.artist | default: '' | append: '' | strip -%}
+    {%- assign st_url = st.url | default: '' | append: '' | strip -%}
+    {%- if st.loop == false -%}{%- assign st_loop = 'false' -%}{%- endif -%}
+
+    {%- assign st_bc = st.bandcamp | default: st.embed | default: '' | append: '' | strip -%}
+    {%- assign st_track_id = st.track_id | default: '' | append: '' | strip -%}
+    {%- assign st_album_id = st.album_id | default: '' | append: '' | strip -%}
+    {%- assign st_src = st.src | default: '' | append: '' | strip -%}
+
+    {%- if st_bc != '' -%}
+        {%- assign st_type = 'bandcamp' -%}
+        {%- assign st_bandcamp_src = st_bc -%}
+    {%- elsif st_track_id != '' or st_album_id != '' -%}
+        {%- assign st_type = 'bandcamp' -%}
+        {%- assign st_bandcamp_themed = true -%}
+        {%- assign st_bandcamp_src = 'https://bandcamp.com/EmbeddedPlayer/' -%}
+        {%- if st_album_id != '' -%}
+            {%- assign st_bandcamp_src = st_bandcamp_src | append: 'album=' | append: st_album_id | append: '/' -%}
+        {%- endif -%}
+        {%- assign st_bandcamp_src = st_bandcamp_src | append: 'size=small/bgcol=333333/linkcol=e46e55/transparent=true/' -%}
+        {%- if st_track_id != '' -%}
+            {%- assign st_bandcamp_src = st_bandcamp_src | append: 'track=' | append: st_track_id | append: '/' -%}
+        {%- endif -%}
+    {%- elsif st_src != '' -%}
+        {%- if st_src contains 'bandcamp.com/EmbeddedPlayer' -%}
+            {%- assign st_type = 'bandcamp' -%}
+            {%- assign st_bandcamp_src = st_src -%}
+        {%- else -%}
+            {%- assign st_type = 'audio' -%}
+            {%- assign st_prefix_7 = st_src | slice: 0, 7 -%}
+            {%- assign st_prefix_8 = st_src | slice: 0, 8 -%}
+            {%- assign st_prefix_2 = st_src | slice: 0, 2 -%}
+            {%- if st_prefix_7 == 'http://' or st_prefix_8 == 'https://' or st_prefix_2 == '//' -%}
+                {%- assign st_audio_src = st_src -%}
+            {%- else -%}
+                {%- assign st_audio_src = st_src | relative_url -%}
+            {%- endif -%}
+        {%- endif -%}
+    {%- endif -%}
+{%- elsif st_first == '"' -%}
+    {%- assign st_raw = page.soundtrack | strip -%}
+    {%- if st_raw != '' -%}
+        {%- if st_raw contains 'bandcamp.com/EmbeddedPlayer' -%}
+            {%- assign st_type = 'bandcamp' -%}
+            {%- assign st_bandcamp_src = st_raw -%}
+        {%- else -%}
+            {%- assign st_type = 'audio' -%}
+            {%- assign st_prefix_7 = st_raw | slice: 0, 7 -%}
+            {%- assign st_prefix_8 = st_raw | slice: 0, 8 -%}
+            {%- assign st_prefix_2 = st_raw | slice: 0, 2 -%}
+            {%- if st_prefix_7 == 'http://' or st_prefix_8 == 'https://' or st_prefix_2 == '//' -%}
+                {%- assign st_audio_src = st_raw -%}
+            {%- else -%}
+                {%- assign st_audio_src = st_raw | relative_url -%}
+            {%- endif -%}
+        {%- endif -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- assign st_valid = false -%}
+{%- if st_type == 'audio' and st_audio_src != '' -%}{%- assign st_valid = true -%}{%- endif -%}
+{%- if st_type == 'bandcamp' and st_bandcamp_src != '' -%}{%- assign st_valid = true -%}{%- endif -%}
+
+{%- if st_valid -%}
+<div class="soundtrack-sentinel" aria-hidden="true"></div>
+<aside class="chapter-soundtrack"
+    aria-label="Chapter soundtrack"
+    data-soundtrack-type="{{ st_type }}"
+    data-soundtrack-title="{{ st_title | escape }}"
+    {%- if st_artist != '' %} data-soundtrack-artist="{{ st_artist | escape }}"{% endif %}
+    {%- if st_url != '' %} data-fallback-url="{{ st_url | escape }}"{% endif %}
+    {%- if st_type == 'audio' %} data-audio-src="{{ st_audio_src | escape }}" data-loop="{{ st_loop }}"{% endif %}
+    {%- if st_type == 'bandcamp' %} data-bandcamp-src="{{ st_bandcamp_src | escape }}"{% if st_bandcamp_themed %} data-bandcamp-themed="true"{% endif %}{% endif %}>
+    <div class="soundtrack-idle">
+        <button type="button" class="soundtrack-optin-btn" aria-expanded="false">
+            <span class="soundtrack-optin-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+            </span>
+            <span class="soundtrack-optin-copy">
+                <span class="soundtrack-kicker">Listen while reading</span>
+                <span class="soundtrack-track">{{ st_title | escape }}{% if st_artist != '' %} &middot; {{ st_artist | escape }}{% endif %}</span>
+            </span>
+            <span class="soundtrack-cta">{% if st_type == 'audio' %}Play{% else %}Load{% endif %}</span>
+        </button>
+        {%- if st_url != '' -%}
+        <a class="soundtrack-ext-link" href="{{ st_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ st_title | escape }} in a new tab" title="Open track page">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            </svg>
+        </a>
+        {%- endif -%}
+    </div>
+    <div class="soundtrack-active" hidden></div>
+    {%- if st_type == 'audio' -%}
+    <noscript>
+        <audio class="soundtrack-noscript-audio" controls preload="none"{% if st_loop == 'true' %} loop{% endif %} src="{{ st_audio_src | escape }}"></audio>
+    </noscript>
+    {%- endif -%}
+</aside>
+{%- endif -%}
+{%- endif -%}

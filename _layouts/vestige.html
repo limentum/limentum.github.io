@@ -37,6 +37,7 @@ is_chapter: true
         {%- endif -%}
     </details>
     {%- endif -%}
+    {%- include chapter-soundtrack.html -%}
     {%- comment -%}Chapter date goes right after the epigraph's <hr>, i.e. the first <hr /> in the chapter; prepended if there is none.{%- endcomment -%}
     {%- capture chapter_date -%}{% include chapter-date.html %}{%- endcapture -%}
     {%- assign epigraph_break = '<hr />' -%}

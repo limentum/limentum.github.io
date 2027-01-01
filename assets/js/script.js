@@ -444,6 +444,488 @@ document.addEventListener('DOMContentLoaded', () => {
 		updateReadingProgress();
 	}
 
+	const soundtrackEl = document.querySelector('aside.chapter-soundtrack');
+	if (soundtrackEl) {
+		const SOUNDTRACK_VOLUME_KEY = 'vestige:soundtrackVolume';
+		const SVG_NS = 'http://www.w3.org/2000/svg';
+		const soundtrackType = soundtrackEl.dataset.soundtrackType;
+		const soundtrackTitle = soundtrackEl.dataset.soundtrackTitle || 'Chapter soundtrack';
+		const soundtrackArtist = soundtrackEl.dataset.soundtrackArtist || '';
+		const fallbackUrl = soundtrackEl.dataset.fallbackUrl || '';
+		const fullLabel = soundtrackArtist ? `${soundtrackTitle} \u00b7 ${soundtrackArtist}` : soundtrackTitle;
+		const idleEl = soundtrackEl.querySelector('.soundtrack-idle');
+		const optInBtn = soundtrackEl.querySelector('.soundtrack-optin-btn');
+		const activeEl = soundtrackEl.querySelector('.soundtrack-active');
+		const sentinelEl = soundtrackEl.previousElementSibling?.classList.contains('soundtrack-sentinel')
+			? soundtrackEl.previousElementSibling
+			: null;
+
+		function createSvg(paths, size = 16, fill = 'none') {
+			const svg = document.createElementNS(SVG_NS, 'svg');
+			svg.setAttribute('width', String(size));
+			svg.setAttribute('height', String(size));
+			svg.setAttribute('viewBox', '0 0 24 24');
+			svg.setAttribute('fill', fill);
+			svg.setAttribute('stroke', fill === 'none' ? 'currentColor' : 'none');
+			svg.setAttribute('stroke-width', '2');
+			svg.setAttribute('stroke-linecap', 'round');
+			svg.setAttribute('stroke-linejoin', 'round');
+			svg.setAttribute('aria-hidden', 'true');
+			for (const def of paths) {
+				const el = document.createElementNS(SVG_NS, def.tag);
+				for (const [k, v] of Object.entries(def.attrs)) {
+					el.setAttribute(k, v);
+				}
+				svg.appendChild(el);
+			}
+			return svg;
+		}
+
+		const ICONS = {
+			play: () => createSvg([{ tag: 'polygon', attrs: { points: '6 3 20 12 6 21 6 3' } }], 15, 'currentColor'),
+			pause: () => createSvg([
+				{ tag: 'rect', attrs: { x: '6', y: '4', width: '4', height: '16', rx: '1' } },
+				{ tag: 'rect', attrs: { x: '14', y: '4', width: '4', height: '16', rx: '1' } }
+			], 15, 'currentColor'),
+			loop: () => createSvg([
+				{ tag: 'path', attrs: { d: 'm17 2 4 4-4 4' } },
+				{ tag: 'path', attrs: { d: 'M3 11v-1a4 4 0 0 1 4-4h14' } },
+				{ tag: 'path', attrs: { d: 'm7 22-4-4 4-4' } },
+				{ tag: 'path', attrs: { d: 'M21 13v1a4 4 0 0 1-4 4H3' } }
+			], 15),
+			volumeOn: () => createSvg([
+				{ tag: 'polygon', attrs: { points: '11 5 6 9 2 9 2 15 6 15 11 19 11 5' } },
+				{ tag: 'path', attrs: { d: 'M15.54 8.46a5 5 0 0 1 0 7.07' } }
+			], 15),
+			volumeMute: () => createSvg([
+				{ tag: 'polygon', attrs: { points: '11 5 6 9 2 9 2 15 6 15 11 19 11 5' } },
+				{ tag: 'line', attrs: { x1: '22', y1: '9', x2: '16', y2: '15' } },
+				{ tag: 'line', attrs: { x1: '16', y1: '9', x2: '22', y2: '15' } }
+			], 15),
+			minimize: () => createSvg([{ tag: 'path', attrs: { d: 'M5 12h14' } }], 15),
+			expand: () => createSvg([{ tag: 'path', attrs: { d: 'm15 3 6 6M9 21l-6-6M21 3l-7 7M3 21l7-7' } }], 14),
+			close: () => createSvg([
+				{ tag: 'path', attrs: { d: 'M18 6 6 18' } },
+				{ tag: 'path', attrs: { d: 'm6 6 12 12' } }
+			], 15),
+			note: () => createSvg([
+				{ tag: 'path', attrs: { d: 'M9 18V5l12-2v13' } },
+				{ tag: 'circle', attrs: { cx: '6', cy: '18', r: '3' } },
+				{ tag: 'circle', attrs: { cx: '18', cy: '16', r: '3' } }
+			], 14),
+			external: () => createSvg([
+				{ tag: 'path', attrs: { d: 'M15 3h6v6' } },
+				{ tag: 'path', attrs: { d: 'M10 14 21 3' } },
+				{ tag: 'path', attrs: { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' } }
+			], 14)
+		};
+
+		function formatTime(seconds) {
+			if (!isFinite(seconds) || seconds < 0) return '0:00';
+			const total = Math.floor(seconds);
+			const mins = Math.floor(total / 60);
+			const secs = total % 60;
+			return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+		}
+
+		function updateRangeProgress(input, ratio) {
+			const clamped = isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0;
+			input.style.setProperty('--range-progress', `${(clamped * 100).toFixed(2)}%`);
+		}
+
+		function clampVolume(raw) {
+			const parsed = parseFloat(raw);
+			if (!isFinite(parsed)) return 0.7;
+			return Math.max(0, Math.min(1, parsed));
+		}
+
+		function buildThemedBandcampSrc(src, themed) {
+			if (!themed) return src;
+			const isLight = isLightThemeActive();
+			const bg = isLight ? 'ffffff' : '333333';
+			const link = isLight ? 'cc5239' : 'e46e55';
+			let next = src.replace(/\/bgcol=[0-9a-fA-F]{6}\//, `/bgcol=${bg}/`);
+			next = next.replace(/\/linkcol=[0-9a-fA-F]{6}\//, `/linkcol=${link}/`);
+			return next;
+		}
+
+		function syncStuckState() {
+			if (!sentinelEl || !soundtrackEl.classList.contains('is-active')) {
+				soundtrackEl.classList.remove('is-stuck');
+				return;
+			}
+			const rect = sentinelEl.getBoundingClientRect();
+			soundtrackEl.classList.toggle('is-stuck', rect.top < 12);
+		}
+
+		if (sentinelEl && 'IntersectionObserver' in window) {
+			const stickyObserver = new IntersectionObserver((entries) => {
+				if (!soundtrackEl.classList.contains('is-active')) {
+					soundtrackEl.classList.remove('is-stuck');
+					return;
+				}
+				const entry = entries[0];
+				const stuck = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+				soundtrackEl.classList.toggle('is-stuck', stuck);
+			}, {
+				threshold: 0,
+				rootMargin: '-12px 0px 0px 0px'
+			});
+			stickyObserver.observe(sentinelEl);
+		}
+
+		function makeIconButton(className, label, iconFactory) {
+			const btn = Object.assign(document.createElement('button'), {
+				type: 'button',
+				className
+			});
+			btn.setAttribute('aria-label', label);
+			btn.title = label;
+			btn.appendChild(iconFactory());
+			return btn;
+		}
+
+		function makeMinimizeButton(onToggle) {
+			const btn = makeIconButton('soundtrack-icon-btn soundtrack-min-btn', 'Minimize player', ICONS.minimize);
+			btn.setAttribute('aria-expanded', 'true');
+			btn.addEventListener('click', () => {
+				const minimized = soundtrackEl.classList.toggle('is-minimized');
+				btn.setAttribute('aria-expanded', String(!minimized));
+				const label = minimized ? 'Expand player' : 'Minimize player';
+				btn.setAttribute('aria-label', label);
+				btn.title = label;
+				btn.replaceChildren(minimized ? ICONS.expand() : ICONS.minimize());
+				onToggle?.(minimized);
+				scheduleReadingProgressUpdate?.();
+			});
+			return btn;
+		}
+
+		function deactivatePlayer() {
+			soundtrackEl.classList.remove('is-active', 'is-stuck', 'is-minimized');
+			if (activeEl) activeEl.hidden = true;
+			if (idleEl) idleEl.hidden = false;
+			if (optInBtn) {
+				optInBtn.setAttribute('aria-expanded', 'false');
+				optInBtn.focus();
+			}
+			scheduleReadingProgressUpdate?.();
+		}
+
+		function activatePlayer() {
+			soundtrackEl.classList.add('is-active');
+			soundtrackEl.classList.remove('is-minimized');
+			if (idleEl) idleEl.hidden = true;
+			if (activeEl) activeEl.hidden = false;
+			if (optInBtn) optInBtn.setAttribute('aria-expanded', 'true');
+			syncStuckState();
+			scheduleReadingProgressUpdate?.();
+		}
+
+		let audioInstance = null;
+		let audioControlsBuilt = false;
+
+		function initAudioPlayer() {
+			const audioSrc = soundtrackEl.dataset.audioSrc;
+			if (!audioSrc || !activeEl) return;
+
+			if (!audioControlsBuilt) {
+				audioControlsBuilt = true;
+				const initialLoop = soundtrackEl.dataset.loop !== 'false';
+				const initialVolume = clampVolume(readStorage(SOUNDTRACK_VOLUME_KEY));
+
+				const audio = Object.assign(document.createElement('audio'), {
+					preload: 'metadata',
+					src: audioSrc,
+					loop: initialLoop,
+					volume: initialVolume
+				});
+				audioInstance = audio;
+
+				const bar = Object.assign(document.createElement('div'), {
+					className: 'soundtrack-audio-bar'
+				});
+
+				const playBtn = makeIconButton('soundtrack-play-btn', 'Play soundtrack', ICONS.play);
+				const mainCol = Object.assign(document.createElement('div'), {
+					className: 'soundtrack-audio-main'
+				});
+				const topRow = Object.assign(document.createElement('div'), {
+					className: 'soundtrack-audio-top'
+				});
+				const titleSpan = Object.assign(document.createElement('span'), {
+					className: 'soundtrack-active-title',
+					textContent: fullLabel
+				});
+				const timeSpan = Object.assign(document.createElement('span'), {
+					className: 'soundtrack-time',
+					textContent: '0:00'
+				});
+				topRow.append(titleSpan, timeSpan);
+
+				const seekInput = Object.assign(document.createElement('input'), {
+					type: 'range',
+					className: 'soundtrack-seek',
+					min: '0',
+					max: '100',
+					step: '0.1',
+					value: '0'
+				});
+				seekInput.setAttribute('aria-label', 'Seek soundtrack');
+				updateRangeProgress(seekInput, 0);
+				mainCol.append(topRow, seekInput);
+
+				const controls = Object.assign(document.createElement('div'), {
+					className: 'soundtrack-controls'
+				});
+
+				const loopBtn = makeIconButton('soundtrack-icon-btn soundtrack-loop-btn', 'Loop soundtrack', ICONS.loop);
+				loopBtn.setAttribute('aria-pressed', String(initialLoop));
+
+				const volumeGroup = Object.assign(document.createElement('div'), {
+					className: 'soundtrack-volume-group'
+				});
+				const muteBtn = makeIconButton('soundtrack-icon-btn soundtrack-mute-btn', 'Mute soundtrack', ICONS.volumeOn);
+				muteBtn.setAttribute('aria-pressed', 'false');
+				const volumeInput = Object.assign(document.createElement('input'), {
+					type: 'range',
+					className: 'soundtrack-volume',
+					min: '0',
+					max: '1',
+					step: '0.02',
+					value: String(initialVolume)
+				});
+				volumeInput.setAttribute('aria-label', 'Soundtrack volume');
+				updateRangeProgress(volumeInput, initialVolume);
+				volumeGroup.append(muteBtn, volumeInput);
+
+				const minBtn = makeMinimizeButton();
+				const closeBtn = makeIconButton('soundtrack-icon-btn soundtrack-close-btn', 'Stop and close soundtrack player', ICONS.close);
+
+				controls.append(loopBtn, volumeGroup, minBtn, closeBtn);
+				bar.append(playBtn, mainCol, controls);
+
+				const statusMsg = Object.assign(document.createElement('p'), {
+					className: 'soundtrack-status-msg',
+					hidden: true
+				});
+				statusMsg.setAttribute('role', 'status');
+
+				activeEl.replaceChildren(bar, statusMsg, audio);
+
+				let isSeeking = false;
+				let lastNonZeroVolume = initialVolume > 0 ? initialVolume : 0.7;
+
+				function syncPlayButton() {
+					const playing = !audio.paused && !audio.ended;
+					playBtn.replaceChildren(playing ? ICONS.pause() : ICONS.play());
+					const label = playing ? 'Pause soundtrack' : 'Play soundtrack';
+					playBtn.setAttribute('aria-label', label);
+					playBtn.title = label;
+				}
+
+				function syncTime() {
+					const dur = audio.duration;
+					const cur = audio.currentTime || 0;
+					if (isFinite(dur) && dur > 0) {
+						timeSpan.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+						if (!isSeeking) {
+							const ratio = cur / dur;
+							seekInput.value = String((ratio * 100).toFixed(2));
+							updateRangeProgress(seekInput, ratio);
+						}
+					} else {
+						timeSpan.textContent = formatTime(cur);
+					}
+				}
+
+				function syncVolumeUI() {
+					const muted = audio.muted || audio.volume === 0;
+					muteBtn.setAttribute('aria-pressed', String(muted));
+					const label = muted ? 'Unmute soundtrack' : 'Mute soundtrack';
+					muteBtn.setAttribute('aria-label', label);
+					muteBtn.title = label;
+					muteBtn.replaceChildren(muted ? ICONS.volumeMute() : ICONS.volumeOn());
+					const shownVol = audio.muted ? 0 : audio.volume;
+					volumeInput.value = String(shownVol);
+					updateRangeProgress(volumeInput, shownVol);
+				}
+
+				playBtn.addEventListener('click', () => {
+					statusMsg.hidden = true;
+					if (audio.paused || audio.ended) {
+						audio.play().catch(() => {
+							statusMsg.textContent = 'Could not start audio playback. Press play to try again.';
+							statusMsg.hidden = false;
+						});
+					} else {
+						audio.pause();
+					}
+				});
+
+				const startSeek = () => { isSeeking = true; };
+				const endSeek = () => {
+					if (!isSeeking) return;
+					isSeeking = false;
+					if (isFinite(audio.duration) && audio.duration > 0) {
+						audio.currentTime = (parseFloat(seekInput.value) / 100) * audio.duration;
+					}
+				};
+				seekInput.addEventListener('pointerdown', startSeek);
+				seekInput.addEventListener('mousedown', startSeek);
+				seekInput.addEventListener('touchstart', startSeek, { passive: true });
+				seekInput.addEventListener('input', () => {
+					const ratio = parseFloat(seekInput.value) / 100;
+					updateRangeProgress(seekInput, ratio);
+					if (isFinite(audio.duration) && audio.duration > 0) {
+						timeSpan.textContent = `${formatTime(ratio * audio.duration)} / ${formatTime(audio.duration)}`;
+					}
+				});
+				seekInput.addEventListener('change', () => {
+					isSeeking = false;
+					if (isFinite(audio.duration) && audio.duration > 0) {
+						audio.currentTime = (parseFloat(seekInput.value) / 100) * audio.duration;
+					}
+				});
+				seekInput.addEventListener('pointerup', endSeek);
+
+				loopBtn.addEventListener('click', () => {
+					audio.loop = !audio.loop;
+					loopBtn.setAttribute('aria-pressed', String(audio.loop));
+				});
+
+				muteBtn.addEventListener('click', () => {
+					if (audio.muted || audio.volume === 0) {
+						audio.muted = false;
+						if (audio.volume === 0) {
+							audio.volume = lastNonZeroVolume;
+							writeStorage(SOUNDTRACK_VOLUME_KEY, String(audio.volume));
+						}
+					} else {
+						lastNonZeroVolume = audio.volume;
+						audio.muted = true;
+					}
+					syncVolumeUI();
+				});
+
+				volumeInput.addEventListener('input', () => {
+					const nextVol = clampVolume(volumeInput.value);
+					audio.volume = nextVol;
+					audio.muted = nextVol === 0;
+					if (nextVol > 0) lastNonZeroVolume = nextVol;
+					writeStorage(SOUNDTRACK_VOLUME_KEY, String(nextVol));
+					syncVolumeUI();
+				});
+
+				closeBtn.addEventListener('click', () => {
+					audio.pause();
+					statusMsg.hidden = true;
+					deactivatePlayer();
+				});
+
+				audio.addEventListener('play', syncPlayButton);
+				audio.addEventListener('pause', syncPlayButton);
+				audio.addEventListener('ended', syncPlayButton);
+				audio.addEventListener('timeupdate', syncTime);
+				audio.addEventListener('loadedmetadata', syncTime);
+				audio.addEventListener('durationchange', syncTime);
+				audio.addEventListener('error', () => {
+					statusMsg.textContent = 'Unable to load the chapter soundtrack.';
+					statusMsg.hidden = false;
+					syncPlayButton();
+				});
+
+				syncVolumeUI();
+				syncPlayButton();
+			}
+
+			activatePlayer();
+			audioInstance?.play().catch(() => {
+				const statusMsg = activeEl.querySelector('.soundtrack-status-msg');
+				if (statusMsg) {
+					statusMsg.textContent = 'Tap play to start the soundtrack.';
+					statusMsg.hidden = false;
+				}
+			});
+		}
+
+		function initBandcampPlayer() {
+			const rawSrc = soundtrackEl.dataset.bandcampSrc;
+			if (!rawSrc || !activeEl) return;
+			const isThemed = soundtrackEl.dataset.bandcampThemed === 'true';
+			const embedSrc = buildThemedBandcampSrc(rawSrc, isThemed);
+
+			const wrap = Object.assign(document.createElement('div'), {
+				className: 'soundtrack-bandcamp-bar'
+			});
+			const header = Object.assign(document.createElement('div'), {
+				className: 'soundtrack-bandcamp-header'
+			});
+			const info = Object.assign(document.createElement('div'), {
+				className: 'soundtrack-bandcamp-info'
+			});
+			info.appendChild(ICONS.note());
+			info.appendChild(Object.assign(document.createElement('span'), {
+				className: 'soundtrack-active-title',
+				textContent: fullLabel
+			}));
+
+			const controls = Object.assign(document.createElement('div'), {
+				className: 'soundtrack-controls'
+			});
+			if (fallbackUrl) {
+				const ext = Object.assign(document.createElement('a'), {
+					className: 'soundtrack-icon-btn',
+					href: fallbackUrl,
+					target: '_blank',
+					rel: 'noopener noreferrer'
+				});
+				ext.setAttribute('aria-label', `Open ${soundtrackTitle} on Bandcamp`);
+				ext.title = 'Open on Bandcamp';
+				ext.appendChild(ICONS.external());
+				controls.appendChild(ext);
+			}
+
+			const minBtn = makeMinimizeButton();
+			const closeBtn = makeIconButton('soundtrack-icon-btn soundtrack-close-btn', 'Stop and close soundtrack player', ICONS.close);
+			closeBtn.addEventListener('click', () => {
+				activeEl.replaceChildren();
+				deactivatePlayer();
+			});
+
+			controls.append(minBtn, closeBtn);
+			header.append(info, controls);
+
+			const iframe = Object.assign(document.createElement('iframe'), {
+				className: rawSrc.includes('size=large')
+					? 'soundtrack-bandcamp-frame is-large'
+					: 'soundtrack-bandcamp-frame',
+				title: `Bandcamp soundtrack player for ${fullLabel}`,
+				src: embedSrc,
+				allow: 'autoplay'
+			});
+
+			if (fallbackUrl) {
+				iframe.appendChild(Object.assign(document.createElement('a'), {
+					href: fallbackUrl,
+					textContent: fullLabel
+				}));
+			}
+
+			wrap.append(header, iframe);
+			activeEl.replaceChildren(wrap);
+			activatePlayer();
+		}
+
+		optInBtn?.addEventListener('click', () => {
+			if (soundtrackType === 'audio') {
+				initAudioPlayer();
+			} else if (soundtrackType === 'bandcamp') {
+				initBandcampPlayer();
+			}
+		});
+	}
+
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') {
 			if (siteHeader && menuToggle && siteHeader.classList.contains('menu-open')) {
@@ -465,7 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		const target = event.target;
 		if (target?.nodeType === 1 && (
 			target.isContentEditable ||
-			target.closest('input, textarea, select, [contenteditable], [role="textbox"], [role="slider"]')
+			target.closest('input, textarea, select, audio, [contenteditable], [role="textbox"], [role="slider"]')
 		)) {
 			return;
 		}

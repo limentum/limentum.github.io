@@ -56,7 +56,7 @@ function fetchAndCache(cache, request, timeoutMs) {
     signal: controller ? controller.signal : undefined
   }).then(function(networkResponse) {
     if (timer) clearTimeout(timer);
-    if (networkResponse && networkResponse.ok && !networkResponse.redirected) {
+    if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
       cache.put(request, networkResponse.clone());
     }
     return networkResponse;
@@ -99,6 +99,8 @@ self.addEventListener('fetch', function(event) {
   if (requestUrl.origin !== self.location.origin) return;
   if (requestUrl.pathname === '{{ "/service_worker.js" | relative_url }}') return;
   if (requestUrl.pathname.endsWith('.epub')) return;
+  if (event.request.headers.has('range')) return;
+  if (event.request.destination === 'audio') return;
 
   if (event.request.mode === 'navigate') {
     var isIndex = requestUrl.pathname.endsWith('/') || requestUrl.pathname.endsWith('.xml');
