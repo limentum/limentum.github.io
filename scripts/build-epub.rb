@@ -135,6 +135,55 @@ EPUB_CSS = <<~CSS
     font-style: italic;
   }
 
+  blockquote.call {
+    margin: 1.2em 0;
+    padding: 0.75em 0.95em;
+    border: 1px solid #bbb;
+    border-top: 3px solid #555;
+    border-radius: 8px;
+  }
+
+  blockquote.call.voicemail {
+    border-top-color: #cc5239;
+  }
+
+  blockquote.call p {
+    text-indent: 0;
+    margin: 0 0 0.6em;
+    padding-left: 0.75em;
+    border-left: 2px solid #ccc;
+    line-height: 1.5;
+    font-size: 0.94em;
+  }
+
+  blockquote.call p:last-child {
+    margin-bottom: 0;
+  }
+
+  blockquote.call p.call-out {
+    border-left: 3px solid #666;
+  }
+
+  blockquote.call p.call-header {
+    margin: 0 0 0.7em;
+    padding: 0 0 0.45em;
+    border-left: 0;
+    border-bottom: 1px solid #ccc;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.85em;
+  }
+
+  blockquote.call p.call-meta {
+    margin: 0.4em 0;
+    padding: 0;
+    border-left: 0;
+    text-align: center;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 0.8em;
+    font-style: italic;
+  }
+
   .content-notes {
     margin: 0 0 1.2em;
     padding: 0.6em 0.9em;
@@ -216,6 +265,21 @@ def render_chapter_html(chapter)
 
   # Strip hidden decorative quips that belong only to the web DOM
   html.gsub!(/<small\b[^>]*\bid=["']?useless["']?[^>]*>.*?<\/small>\s*/mi, "")
+
+  # Mirror _plugins/sms_breaks.rb for speaker labels inside .sms and .call blocks
+  if html.match?(/\bclass="[^"]*\b(?:sms|call)\b[^"]*"/)
+    html = html.gsub(%r{(<blockquote\b[^>]*\bclass="[^"]*\b(?:sms|call)\b[^"]*"[^>]*>)(.*?)(</blockquote>)}m) do
+      open_tag = Regexp.last_match(1)
+      inner = Regexp.last_match(2)
+      close_tag = Regexp.last_match(3)
+
+      updated = inner.gsub(%r{(<p\b[^>]*>\s*<strong>[^<]+</strong>)(?!\s*<br\b)(\r?\n)(?=\S)}) do
+        "#{Regexp.last_match(1)}<br />#{Regexp.last_match(2)}"
+      end
+
+      "#{open_tag}#{updated}#{close_tag}"
+    end
+  end
 
   date_html = render_chapter_date(meta["story_date"])
   unless date_html.empty?
