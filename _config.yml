@@ -89,3 +89,4 @@ exclude:
   - .frontmatter
   - _drafts
   - scripts
+  - AGENTS.md

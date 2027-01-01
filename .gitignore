@@ -7,3 +7,4 @@ _obfuscation
 vendor
 .vscode
 .DS_Store
+AGENTS.md
